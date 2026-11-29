@@ -179,10 +179,10 @@ export const ProfileSettings: React.FC = () => {
             <div>
               <h2 style={{ fontSize: '1.15rem', display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--text-main)' }}>
                 <Shield size={20} style={{ color: 'var(--accent-primary)' }} />
-                Age & Nutrition Eligibility (Rule S2)
+                Age & Nutrition Eligibility
               </h2>
               <p style={{ fontSize: '0.8125rem', marginTop: '0.25rem', maxWidth: '500px' }}>
-                Per safety specification S2, nutrition targets and plan generation require confirming that you are 18 years or older.
+                Nutrition targets and meal plans need you to confirm that you are 18 or older.
               </p>
             </div>
 
@@ -221,7 +221,7 @@ export const ProfileSettings: React.FC = () => {
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '1rem' }}>
             <div className="form-group">
-              <label className="form-label" htmlFor="units-select">Preferred Units (AC-96)</label>
+              <label className="form-label" htmlFor="units-select">Preferred Units</label>
               <select
                 id="units-select"
                 className="form-select"
@@ -234,7 +234,7 @@ export const ProfileSettings: React.FC = () => {
             </div>
 
             <div className="form-group">
-              <label className="form-label" htmlFor="timezone-select">Timezone (AC-15, AC-36)</label>
+              <label className="form-label" htmlFor="timezone-select">Timezone</label>
               <select
                 id="timezone-select"
                 className="form-select"
@@ -250,7 +250,7 @@ export const ProfileSettings: React.FC = () => {
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '1rem' }}>
             <div className="form-group">
-              <label className="form-label" htmlFor="goal-select">Training Goal (S6: No Deficits)</label>
+              <label className="form-label" htmlFor="goal-select">Training Goal</label>
               <select
                 id="goal-select"
                 className="form-select"
@@ -284,7 +284,7 @@ export const ProfileSettings: React.FC = () => {
         <div className="card">
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1rem' }}>
             <Heart size={20} style={{ color: 'var(--accent-rose)' }} />
-            <h2 style={{ fontSize: '1.15rem', color: 'var(--text-main)' }}>Wellbeing & Privacy Controls (Rule S7)</h2>
+            <h2 style={{ fontSize: '1.15rem', color: 'var(--text-main)' }}>Wellbeing & Privacy Controls</h2>
           </div>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
@@ -297,7 +297,7 @@ export const ProfileSettings: React.FC = () => {
                 style={{ width: '18px', height: '18px', accentColor: 'var(--accent-primary)', marginTop: '2px' }}
               />
               <div>
-                <strong style={{ color: 'var(--text-main)', fontSize: '0.875rem' }}>Hide Calorie Numbers (AC-24)</strong>
+                <strong style={{ color: 'var(--text-main)', fontSize: '0.875rem' }}>Hide Calorie Numbers</strong>
                 <p style={{ fontSize: '0.75rem', color: 'var(--text-dim)' }}>
                   Hides calorie and kcal displays across all screens. Macros (protein, carbs, fat) remain visible.
                 </p>
@@ -313,7 +313,7 @@ export const ProfileSettings: React.FC = () => {
                 style={{ width: '18px', height: '18px', accentColor: 'var(--accent-primary)', marginTop: '2px' }}
               />
               <div>
-                <strong style={{ color: 'var(--text-main)', fontSize: '0.875rem' }}>Pause Nutrition Features (AC-25)</strong>
+                <strong style={{ color: 'var(--text-main)', fontSize: '0.875rem' }}>Pause Nutrition Features</strong>
                 <p style={{ fontSize: '0.75rem', color: 'var(--text-dim)' }}>
                   Disables diet planning and food logging while keeping all your workout logging features active.
                 </p>
@@ -329,7 +329,7 @@ export const ProfileSettings: React.FC = () => {
                 style={{ width: '18px', height: '18px', accentColor: 'var(--accent-primary)', marginTop: '2px' }}
               />
               <div>
-                <strong style={{ color: 'var(--text-main)', fontSize: '0.875rem' }}>Opt-in: Track Body Weight (AC-26)</strong>
+                <strong style={{ color: 'var(--text-main)', fontSize: '0.875rem' }}>Opt-in: Track Body Weight</strong>
                 <p style={{ fontSize: '0.75rem', color: 'var(--text-dim)' }}>
                   Disabled by default. Body weight is never requested or charted unless you opt in.
                 </p>
@@ -345,7 +345,7 @@ export const ProfileSettings: React.FC = () => {
                 style={{ width: '18px', height: '18px', accentColor: 'var(--accent-primary)', marginTop: '2px' }}
               />
               <div>
-                <strong style={{ color: 'var(--text-main)', fontSize: '0.875rem' }}>Working with a Healthcare Professional (Rule S3, AC-18)</strong>
+                <strong style={{ color: 'var(--text-main)', fontSize: '0.875rem' }}>Working with a Healthcare Professional</strong>
                 <p style={{ fontSize: '0.75rem', color: 'var(--text-dim)' }}>
                   Disables automated estimates and requires manual targets as directed by your dietitian or doctor.
                 </p>
@@ -386,7 +386,7 @@ export const ProfileSettings: React.FC = () => {
                   <Download size={20} />
                 </div>
                 <div>
-                  <h3 style={{ fontSize: '1rem', color: 'var(--text-main)', margin: 0 }}>Export All Personal Data (AC-88)</h3>
+                  <h3 style={{ fontSize: '1rem', color: 'var(--text-main)', margin: 0 }}>Export All Personal Data</h3>
                   <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Validated against published JSON Schema</span>
                 </div>
               </div>
@@ -423,7 +423,7 @@ export const ProfileSettings: React.FC = () => {
                   <Trash2 size={20} />
                 </div>
                 <div>
-                  <h3 style={{ fontSize: '1rem', color: 'var(--accent-rose)', margin: 0 }}>Delete Account (AC-89)</h3>
+                  <h3 style={{ fontSize: '1rem', color: 'var(--accent-rose)', margin: 0 }}>Delete Account</h3>
                   <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Permanent & Irreversible</span>
                 </div>
               </div>

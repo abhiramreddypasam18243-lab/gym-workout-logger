@@ -50,6 +50,7 @@ async def test_ac_106_create_synthetic_demo_account():
         profile = profile_res.scalar_one_or_none()
         assert profile is not None
         assert "Synthetic" in profile.display_name
+        assert "AC-" not in profile.display_name  # no spec references on screen (D-38)
         assert profile.adult_confirmed_at is not None
 
         # Verify workout sessions exist

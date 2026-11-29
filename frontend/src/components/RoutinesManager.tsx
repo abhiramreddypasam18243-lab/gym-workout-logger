@@ -179,7 +179,7 @@ export const RoutinesManager: React.FC<RoutinesManagerProps> = ({ onStartRoutine
                       type="button"
                       className="btn btn-ghost btn-sm"
                       onClick={() => handleDuplicate(routine.id)}
-                      title="Duplicate routine (AC-35)"
+                      title="Duplicate routine"
                       aria-label="Duplicate routine"
                       style={{ padding: '0.25rem 0.5rem' }}
                     >

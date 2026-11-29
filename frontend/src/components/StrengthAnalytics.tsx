@@ -364,7 +364,7 @@ export const StrengthAnalytics: React.FC = () => {
                   {selectedExercise?.name} — 1RM Trajectory
                 </h2>
                 <span style={{ fontSize: '0.75rem', color: 'var(--text-dim)', display: 'block', marginTop: '0.2rem' }}>
-                  Epley Formula: load × (1 + reps/30). Excludes warmup sets (AC-39).
+                  Epley Formula: load × (1 + reps/30). Excludes warmup sets.
                 </span>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
@@ -718,7 +718,7 @@ export const StrengthAnalytics: React.FC = () => {
                   </div>
                   <div>
                     <h2 style={{ fontSize: '1.15rem', color: 'var(--text-main)', fontWeight: 800, margin: 0 }}>
-                      Weekly Consistency Heatmap (AC-44)
+                      Weekly Consistency Heatmap
                     </h2>
                     <span style={{ fontSize: '0.75rem', color: 'var(--text-dim)' }}>
                       Rolling 8-week target adherence

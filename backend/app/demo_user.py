@@ -77,7 +77,7 @@ async def create_demo_user(
     # 4. Create User Profile
     profile = UserProfile(
         user_id=demo_user_id,
-        display_name="Synthetic Demo Athlete (AC-106)",
+        display_name="Synthetic Demo Athlete",
         height_cm=Decimal("180.0"),
         body_weight_kg=Decimal("80.00"),
         timezone="UTC",
@@ -103,7 +103,7 @@ async def create_demo_user(
         protein_target_g=160,
         carbs_target_g=350,
         fat_target_g=80,
-        rationale="Synthetic target: 2.0 g/kg protein for hyper-progressive overload (AC-106)",
+        rationale="Synthetic target: 2.0 g/kg protein for hyper-progressive overload",
     )
     session.add(goal)
 
@@ -190,7 +190,7 @@ async def create_demo_user(
             routine_id=routine_choice.id,
             started_at=session_time,
             completed_at=session_time + timedelta(minutes=55),
-            notes="Synthetic training log (AC-106)",
+            notes="Synthetic training log",
         )
         workout_sessions.append(sess)
 
@@ -283,7 +283,7 @@ async def create_demo_user(
                 consumed_at=log_time,
                 meal_type=mt,
                 source_type="recipe",
-                notes="Synthetic intake record (AC-106)",
+                notes="Synthetic intake record",
             )
             session.add(nl)
             await session.flush()
