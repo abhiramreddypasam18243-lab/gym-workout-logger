@@ -38,7 +38,7 @@ async def test_ac_106_create_synthetic_demo_account():
         assert stats["sets"] == 960  # 60 sessions * 4 exercises * 4 sets
         assert stats["meal_plans"] == 1
         assert stats["planned_meals"] == 28  # 7 days * 4 slots
-        assert stats["nutrition_logs"] == 42  # 14 days * 3 meals
+        assert stats["nutrition_logs"] == 52  # 14 days * 4 meals, snack skipped on 4 days
 
         # Verify demo user exists in database
         user_res = await session.execute(select(User).where(User.email == DEMO_EMAIL))
@@ -90,7 +90,7 @@ async def test_ac_106_create_synthetic_demo_account():
                 .where(NutritionLog.user_id == user.id)
             )
         ).scalars().all()
-        assert len(log_items) == 42
+        assert len(log_items) == 52
         assert all(li.recipe_id is not None for li in log_items)
         assert all(li.nutrient_snapshot["is_recipe_per_serving"] == "true" for li in log_items)
 

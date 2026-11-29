@@ -6,7 +6,7 @@ from datetime import UTC, datetime
 from typing import Any
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
-from sqlalchemy import delete, select
+from sqlalchemy import delete, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
@@ -100,6 +100,39 @@ def _map_session_to_response(session: WorkoutSession) -> WorkoutSessionResponse:
 # Routines Endpoints (FR-04, AC-35)
 # ---------------------------------------------------------------------------
 
+async def _check_exercises_visible(db: AsyncSession, user_id: uuid.UUID, exercise_ids: list[uuid.UUID]) -> None:
+    """404 unless every exercise is in the catalogue or is this user's own custom exercise.
+
+    Without this, a routine or workout could reference another user's custom exercise (and
+    echo its name back), and an unknown id failed as a database error.
+    """
+    wanted = set(exercise_ids)
+    if not wanted:
+        return
+    found = set(
+        (
+            await db.execute(
+                select(Exercise.id).where(
+                    Exercise.id.in_(wanted),
+                    or_(Exercise.owner_user_id.is_(None), Exercise.owner_user_id == user_id),
+                )
+            )
+        ).scalars()
+    )
+    missing = [eid for eid in exercise_ids if eid not in found]
+    if missing:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=f"exercise_not_found: {missing[0]}")
+
+
+async def _check_routine_owned(db: AsyncSession, user_id: uuid.UUID, routine_id: uuid.UUID | None) -> None:
+    if routine_id is None:
+        return
+    owned = await db.scalar(
+        select(WorkoutRoutine.id).where(WorkoutRoutine.id == routine_id, WorkoutRoutine.user_id == user_id)
+    )
+    if owned is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="routine_not_found")
+
 
 @router.get("/routines", response_model=list[RoutineResponse])
 async def list_routines(
@@ -126,6 +159,7 @@ async def create_routine(
     db: AsyncSession = Depends(get_db),
 ) -> RoutineResponse:
     """Create a new routine template with ordered exercises and rep ranges (AC-35)."""
+    await _check_exercises_visible(db, current_user.id, [ex.exercise_id for ex in payload.exercises])
     routine = WorkoutRoutine(
         user_id=current_user.id,
         name=payload.name.strip(),
@@ -205,6 +239,7 @@ async def update_routine(
     routine.updated_at = datetime.now(UTC)
 
     # Delete existing exercises and insert new ones
+    await _check_exercises_visible(db, current_user.id, [ex.exercise_id for ex in payload.exercises])
     await db.execute(delete(RoutineExercise).where(RoutineExercise.routine_id == routine.id))
     for ex in payload.exercises:
         re = RoutineExercise(
@@ -363,28 +398,8 @@ async def create_workout(
     db: AsyncSession = Depends(get_db),
 ) -> WorkoutSessionResponse:
     """Atomic workout creation persisting session, exercises, and sets in a single transaction (AC-31, AC-33)."""
-    # Verify routine_id belongs to user if provided
-    if payload.routine_id:
-        rt_chk = await db.execute(
-            select(WorkoutRoutine.id).where(
-                WorkoutRoutine.id == payload.routine_id,
-                WorkoutRoutine.user_id == current_user.id,
-            )
-        )
-        if not rt_chk.scalar_one_or_none():
-            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="routine_not_found")
-
-    # Verify exercises exist
-    exercise_ids = [ex.exercise_id for ex in payload.exercises]
-    if exercise_ids:
-        ex_chk = await db.execute(select(Exercise.id).where(Exercise.id.in_(exercise_ids)))
-        found_ids = set(ex_chk.scalars().all())
-        missing = [eid for eid in exercise_ids if eid not in found_ids]
-        if missing:
-            raise HTTPException(
-                status_code=status.HTTP_404_NOT_FOUND,
-                detail=f"exercise_not_found: {missing[0]}",
-            )
+    await _check_routine_owned(db, current_user.id, payload.routine_id)
+    await _check_exercises_visible(db, current_user.id, [ex.exercise_id for ex in payload.exercises])
 
     session = WorkoutSession(
         user_id=current_user.id,
@@ -532,6 +547,9 @@ async def update_workout(
     session = result.scalar_one_or_none()
     if not session:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="workout_not_found")
+
+    await _check_routine_owned(db, current_user.id, payload.routine_id)
+    await _check_exercises_visible(db, current_user.id, [ex.exercise_id for ex in payload.exercises])
 
     session.started_at = payload.started_at
     session.completed_at = payload.completed_at

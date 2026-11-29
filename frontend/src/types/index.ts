@@ -41,7 +41,7 @@ export interface Exercise {
 export interface RoutineExercise {
   id?: string
   exercise_id: string
-  order_in_routine: number
+  order_index: number
   target_sets: number
   rep_min: number
   rep_max: number
@@ -64,13 +64,13 @@ export interface WorkoutSetInput {
   load_kg: number
   rpe?: number | null
   is_warmup?: boolean
-  notes?: string | null
   completed_at?: string | null
 }
 
+// Field names match the API's strict schemas (unknown fields are rejected with 422)
 export interface WorkoutExerciseInput {
   exercise_id: string
-  order_in_session: number
+  order_index: number
   notes?: string | null
   sets: WorkoutSetInput[]
 }
@@ -90,14 +90,13 @@ export interface WorkoutSet {
   load_kg: number
   rpe?: number | null
   is_warmup: boolean
-  notes?: string | null
   completed_at?: string | null
 }
 
 export interface WorkoutExercise {
   id: string
   exercise_id: string
-  order_in_session: number
+  order_index: number
   notes?: string | null
   exercise?: Exercise
   exercise_name?: string | null

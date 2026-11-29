@@ -29,17 +29,52 @@ interface ActiveExercise {
 
 interface WorkoutLoggerProps {
   prefilledRoutine?: Routine | null
+  onRoutineLoaded?: () => void
   onWorkoutSaved?: () => void
 }
 
-export const WorkoutLogger: React.FC<WorkoutLoggerProps> = ({ prefilledRoutine, onWorkoutSaved }) => {
-  const { units } = useAuth()
+// The workout in progress survives switching tabs or reloading: it is kept per user in this
+// browser until it is saved or discarded (storage can be unavailable, so every access is guarded)
+interface WorkoutDraft {
+  routineId: string | null
+  sessionNotes: string
+  exercises: ActiveExercise[]
+  startTime: string | null
+}
+
+const draftKey = (userId: string | undefined) => `titan.workoutDraft.${userId ?? 'anon'}`
+
+function readDraft(key: string): WorkoutDraft | null {
+  try {
+    const raw = localStorage.getItem(key)
+    return raw ? (JSON.parse(raw) as WorkoutDraft) : null
+  } catch {
+    return null
+  }
+}
+
+function writeDraft(key: string, draft: WorkoutDraft | null) {
+  try {
+    if (draft) localStorage.setItem(key, JSON.stringify(draft))
+    else localStorage.removeItem(key)
+  } catch {
+    // Storage unavailable (private window, blocked site data): the draft just isn't kept
+  }
+}
+
+export const WorkoutLogger: React.FC<WorkoutLoggerProps> = ({ prefilledRoutine, onRoutineLoaded, onWorkoutSaved }) => {
+  const { units, user } = useAuth()
+  const storageKey = draftKey(user?.id)
+  const [initialDraft] = useState(() => (prefilledRoutine ? null : readDraft(storageKey)))
   const isLb = units === 'lb'
 
-  const [routineId, setRoutineId] = useState<string | null>(null)
-  const [sessionNotes, setSessionNotes] = useState('')
-  const [exercises, setExercises] = useState<ActiveExercise[]>([])
-  const [startTime] = useState<Date>(() => new Date())
+  const [routineId, setRoutineId] = useState<string | null>(initialDraft?.routineId ?? null)
+  const [sessionNotes, setSessionNotes] = useState(initialDraft?.sessionNotes ?? '')
+  const [exercises, setExercises] = useState<ActiveExercise[]>(initialDraft?.exercises ?? [])
+  // The session clock starts with the first exercise, not when the tab is opened
+  const [startTime, setStartTime] = useState<Date | null>(
+    initialDraft?.startTime ? new Date(initialDraft.startTime) : null
+  )
   const [elapsedSeconds, setElapsedSeconds] = useState(0)
 
   // Exercise catalogue for adding exercises
@@ -55,11 +90,25 @@ export const WorkoutLogger: React.FC<WorkoutLoggerProps> = ({ prefilledRoutine, 
 
   // Timer
   useEffect(() => {
-    const timer = setInterval(() => {
-      setElapsedSeconds(Math.floor((new Date().getTime() - startTime.getTime()) / 1000))
-    }, 1000)
+    if (!startTime) {
+      setElapsedSeconds(0)
+      return
+    }
+    const tick = () => setElapsedSeconds(Math.floor((new Date().getTime() - startTime.getTime()) / 1000))
+    tick()
+    const timer = setInterval(tick, 1000)
     return () => clearInterval(timer)
   }, [startTime])
+
+  // Keep the draft in step with the screen
+  useEffect(() => {
+    writeDraft(
+      storageKey,
+      exercises.length > 0 || sessionNotes
+        ? { routineId, sessionNotes, exercises, startTime: startTime ? startTime.toISOString() : null }
+        : null
+    )
+  }, [storageKey, routineId, sessionNotes, exercises, startTime])
 
   // Load exercises catalogue
   useEffect(() => {
@@ -72,6 +121,7 @@ export const WorkoutLogger: React.FC<WorkoutLoggerProps> = ({ prefilledRoutine, 
   useEffect(() => {
     if (prefilledRoutine) {
       setRoutineId(prefilledRoutine.id)
+      setStartTime(new Date())
       const mapped: ActiveExercise[] = prefilledRoutine.exercises.map((re, idx) => ({
         exercise_id: re.exercise_id,
         name: re.exercise_name || re.exercise?.name || `Exercise ${idx + 1}`,
@@ -79,18 +129,19 @@ export const WorkoutLogger: React.FC<WorkoutLoggerProps> = ({ prefilledRoutine, 
         notes: re.notes || '',
         rep_min: re.rep_min,
         rep_max: re.rep_max,
-        sets: [
-          {
-            set_number: 1,
-            reps: re.rep_min || 8,
-            load_display: 0,
-            is_warmup: false,
-          },
-        ],
+        // One row per target set, so the routine's plan is on screen
+        sets: Array.from({ length: Math.max(1, re.target_sets || 1) }, (_, i) => ({
+          set_number: i + 1,
+          reps: re.rep_min || 8,
+          load_display: 0,
+          is_warmup: false,
+        })),
       }))
       setExercises(mapped)
+      // Apply the routine once; coming back to this tab keeps the sets already logged
+      onRoutineLoaded?.()
     }
-  }, [prefilledRoutine])
+  }, [prefilledRoutine, onRoutineLoaded])
 
   const formatTime = (secs: number) => {
     const m = Math.floor(secs / 60)
@@ -114,6 +165,7 @@ export const WorkoutLogger: React.FC<WorkoutLoggerProps> = ({ prefilledRoutine, 
       ],
     }
     setExercises([...exercises, newEx])
+    if (!startTime) setStartTime(new Date())
     setIsSearchingExercise(false)
     setExerciseSearchQuery('')
   }
@@ -252,14 +304,13 @@ export const WorkoutLogger: React.FC<WorkoutLoggerProps> = ({ prefilledRoutine, 
           load_kg,
           rpe: rpeNum,
           is_warmup: !!s.is_warmup,
-          notes: s.notes || null,
           completed_at: now.toISOString(),
         })
       }
 
       payloadExercises.push({
         exercise_id: ex.exercise_id,
-        order_in_session: ex.order_in_session,
+        order_index: ex.order_in_session - 1,
         notes: ex.notes || null,
         sets,
       })
@@ -269,7 +320,7 @@ export const WorkoutLogger: React.FC<WorkoutLoggerProps> = ({ prefilledRoutine, 
     try {
       await api.createWorkout({
         routine_id: routineId,
-        started_at: startTime.toISOString(),
+        started_at: (startTime ?? now).toISOString(),
         completed_at: now.toISOString(),
         notes: sessionNotes || null,
         exercises: payloadExercises,
@@ -279,6 +330,8 @@ export const WorkoutLogger: React.FC<WorkoutLoggerProps> = ({ prefilledRoutine, 
       setExercises([])
       setSessionNotes('')
       setRoutineId(null)
+      setStartTime(null)
+      writeDraft(storageKey, null)
       if (onWorkoutSaved) {
         onWorkoutSaved()
       }
@@ -313,7 +366,7 @@ export const WorkoutLogger: React.FC<WorkoutLoggerProps> = ({ prefilledRoutine, 
               Active Gym Session
             </h1>
             <p style={{ marginTop: '0.25rem' }}>
-              {startTime.toLocaleDateString(undefined, { weekday: 'long', month: 'short', day: 'numeric' })}
+              {(startTime ?? new Date()).toLocaleDateString(undefined, { weekday: 'long', month: 'short', day: 'numeric' })}
             </p>
           </div>
 
@@ -324,6 +377,23 @@ export const WorkoutLogger: React.FC<WorkoutLoggerProps> = ({ prefilledRoutine, 
                 {formatTime(elapsedSeconds)}
               </span>
             </div>
+
+            {exercises.length > 0 && (
+              <button
+                type="button"
+                className="btn btn-ghost"
+                onClick={() => {
+                  if (!window.confirm('Discard this workout? Logged sets will be lost.')) return
+                  setExercises([])
+                  setSessionNotes('')
+                  setRoutineId(null)
+                  setStartTime(null)
+                  writeDraft(storageKey, null)
+                }}
+              >
+                Discard
+              </button>
+            )}
 
             <button
               type="button"
@@ -528,7 +598,8 @@ export const WorkoutLogger: React.FC<WorkoutLoggerProps> = ({ prefilledRoutine, 
                                 style={{ width: '85px', minHeight: '36px', padding: '0.35rem 0.5rem', fontFamily: 'var(--font-mono)' }}
                                 value={s.load_display}
                                 min="0"
-                                step={isLb ? '0.5' : '0.5'}
+                                step="0.5"
+                                aria-label={`${ex.name} set ${s.set_number} load (${isLb ? 'lb' : 'kg'})`}
                                 aria-describedby={fieldErrors[loadErrKey] ? loadErrKey : undefined}
                                 aria-invalid={!!fieldErrors[loadErrKey]}
                                 onChange={(e) => updateSet(exIdx, sIdx, 'load_display', e.target.value)}
@@ -552,6 +623,7 @@ export const WorkoutLogger: React.FC<WorkoutLoggerProps> = ({ prefilledRoutine, 
                               value={s.reps}
                               min="1"
                               step="1"
+                              aria-label={`${ex.name} set ${s.set_number} reps`}
                               aria-describedby={fieldErrors[repsErrKey] ? repsErrKey : undefined}
                               aria-invalid={!!fieldErrors[repsErrKey]}
                               onChange={(e) => updateSet(exIdx, sIdx, 'reps', e.target.value)}
@@ -566,6 +638,7 @@ export const WorkoutLogger: React.FC<WorkoutLoggerProps> = ({ prefilledRoutine, 
                               className="form-select"
                               style={{ width: '80px', minHeight: '36px', padding: '0.35rem 0.5rem', fontFamily: 'var(--font-mono)' }}
                               value={s.rpe || ''}
+                              aria-label={`${ex.name} set ${s.set_number} RPE`}
                               onChange={(e) => updateSet(exIdx, sIdx, 'rpe', e.target.value)}
                             >
                               <option value="">-</option>

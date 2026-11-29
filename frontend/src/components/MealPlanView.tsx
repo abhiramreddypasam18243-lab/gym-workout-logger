@@ -21,6 +21,7 @@ import {
   Copy,
 } from 'lucide-react'
 import { api, ApiError } from '../api/client'
+import { label } from '../utils/exercises'
 import { useAuth } from '../context/AuthContext'
 
 interface FilterRemoved {
@@ -850,7 +851,7 @@ export const MealPlanView: React.FC = () => {
                                     textTransform: 'capitalize',
                                   }}
                                 >
-                                  {meal.cuisine_code}
+                                  {label(meal.cuisine_code)}
                                 </span>
                               )}
                               {meal.cost_minor != null && (
@@ -1028,7 +1029,7 @@ export const MealPlanView: React.FC = () => {
                         <div>
                           <h4 style={{ fontSize: '1rem', marginBottom: '0.25rem' }}>{s.recipe_name}</h4>
                           <div style={{ display: 'flex', gap: '0.5rem', fontSize: '0.75rem', color: 'var(--text-secondary)' }}>
-                            <span style={{ textTransform: 'capitalize' }}>{s.cuisine_code}</span>
+                            <span style={{ textTransform: 'capitalize' }}>{label(s.cuisine_code)}</span>
                             <span>•</span>
                             <span>{s.total_minutes} mins</span>
                             <span>•</span>

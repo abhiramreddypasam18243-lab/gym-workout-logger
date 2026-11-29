@@ -103,7 +103,7 @@ export const RoutinesManager: React.FC<RoutinesManagerProps> = ({ onStartRoutine
         description: newRoutineDesc.trim() || undefined,
         exercises: routineExercises.map((re, idx) => ({
           exercise_id: re.exercise_id,
-          order_in_routine: idx + 1,
+          order_index: idx,
           target_sets: re.target_sets,
           rep_min: re.rep_min,
           rep_max: re.rep_max,
