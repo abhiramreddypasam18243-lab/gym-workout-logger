@@ -65,6 +65,18 @@ export class ApiError extends Error {
   }
 }
 
+// The list endpoints return at most 100 rows per page; read every page so nothing is cut off
+async function fetchAllPages<T>(path: string, query: URLSearchParams): Promise<T[]> {
+  const all: T[] = []
+  for (let offset = 0; ; offset += 100) {
+    query.set('limit', '100')
+    query.set('offset', String(offset))
+    const page = await request<T[]>(`${path}?${query.toString()}`)
+    all.push(...page)
+    if (page.length < 100) return all
+  }
+}
+
 async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
   const headers = new Headers(options.headers || {})
   headers.set('Accept', 'application/json')
@@ -172,15 +184,7 @@ export const api = {
     if (params?.q) query.set('q', params.q)
     if (params?.muscle) query.set('muscle', params.muscle)
     if (params?.equipment) query.set('equipment', params.equipment)
-    // The API pages at 100 at most; fetch every page so no exercise is cut off
-    const all: Exercise[] = []
-    for (let offset = 0; ; offset += 100) {
-      query.set('limit', '100')
-      query.set('offset', String(offset))
-      const page = await request<Exercise[]>(`/api/exercises?${query.toString()}`)
-      all.push(...page)
-      if (page.length < 100) return all
-    }
+    return fetchAllPages<Exercise>('/api/exercises', query)
   },
 
   async createExercise(exercise: {
@@ -221,6 +225,16 @@ export const api = {
 
   async deleteCustomFood(id: string): Promise<void> {
     await request<void>(`/api/foods/${id}`, { method: 'DELETE' })
+  },
+
+  // Every food the user can log (catalogue plus their own), for pickers
+  async allFoods(): Promise<any[]> {
+    return fetchAllPages<any>('/api/foods', new URLSearchParams())
+  },
+
+  // Every recipe the user can see, for pickers
+  async allRecipes(): Promise<any[]> {
+    return fetchAllPages<any>('/api/recipes', new URLSearchParams())
   },
 
   async searchFoods(params?: { q?: string; category?: string; page?: number; page_size?: number }): Promise<{ items: any[] }> {

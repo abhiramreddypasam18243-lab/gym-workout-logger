@@ -73,19 +73,19 @@ export const Dashboard: React.FC<{
         apiClient.getInsights('last_12_weeks'),
         apiClient.getNutritionAnalytics(sevenDaysAgo, today),
         apiClient.listNutritionLogs(sevenDaysAgo, today),
-        apiClient.searchFoods({ page: 1, page_size: 100 }),
-        apiClient.listRecipes({ page: 1, page_size: 100 }),
+        apiClient.allFoods(),
+        apiClient.allRecipes(),
       ])
 
       setDashboardData(dash)
       setInsightsData(insights)
       setAnalyticsData(analytics)
       setRecentLogs(logs)
-      setFoodsList(foods.items || [])
-      setRecipesList(recipes.items || [])
+      setFoodsList(foods)
+      setRecipesList(recipes)
 
-      if (foods.items && foods.items.length > 0) {
-        setSelectedItemId(foods.items[0].id)
+      if (foods.length > 0) {
+        setSelectedItemId(foods[0].id)
       }
     } catch (err: any) {
       setError(err?.message || 'Failed to load dashboard data.')

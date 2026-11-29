@@ -8,8 +8,14 @@
     "servings": 2.0,
     "cost_minor_per_serving": 8000,
     "cost_currency": "INR",
-    "diet_tags": ["vegetarian", "gluten_free", "high_protein"],
-    "meal_types": ["lunch", "dinner"],
+    "diet_tags": [
+      "vegetarian",
+      "gluten_free"
+    ],
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
     "ingredients": [
       {
         "food_name": "Yellow Lentils (Toor Dal, Boiled)",
@@ -57,8 +63,14 @@
     "servings": 1.0,
     "cost_minor_per_serving": 12000,
     "cost_currency": "INR",
-    "diet_tags": ["vegetarian", "high_protein"],
-    "meal_types": ["lunch", "dinner"],
+    "diet_tags": [
+      "vegetarian",
+      "high_protein"
+    ],
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
     "ingredients": [
       {
         "food_name": "Paneer (Indian Cottage Cheese)",
@@ -106,8 +118,16 @@
     "servings": 2.0,
     "cost_minor_per_serving": 7500,
     "cost_currency": "INR",
-    "diet_tags": ["vegan", "vegetarian", "gluten_free", "high_protein", "dairy_free"],
-    "meal_types": ["lunch", "dinner"],
+    "diet_tags": [
+      "vegan",
+      "vegetarian",
+      "gluten_free",
+      "dairy_free"
+    ],
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
     "ingredients": [
       {
         "food_name": "Chickpeas (Chana, Boiled)",
@@ -155,8 +175,13 @@
     "servings": 2.0,
     "cost_minor_per_serving": 9000,
     "cost_currency": "INR",
-    "diet_tags": ["gluten_free", "high_protein"],
-    "meal_types": ["lunch", "dinner"],
+    "diet_tags": [
+      "gluten_free"
+    ],
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
     "ingredients": [
       {
         "food_name": "Whole Egg",
@@ -204,8 +229,15 @@
     "servings": 1.0,
     "cost_minor_per_serving": 15000,
     "cost_currency": "INR",
-    "diet_tags": ["gluten_free", "dairy_free", "high_protein"],
-    "meal_types": ["lunch", "dinner"],
+    "diet_tags": [
+      "gluten_free",
+      "dairy_free",
+      "high_protein"
+    ],
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
     "ingredients": [
       {
         "food_name": "Chicken Breast (Raw)",
@@ -253,8 +285,13 @@
     "servings": 2.0,
     "cost_minor_per_serving": 25000,
     "cost_currency": "INR",
-    "diet_tags": ["high_protein"],
-    "meal_types": ["lunch", "dinner"],
+    "diet_tags": [
+      "high_protein"
+    ],
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
     "ingredients": [
       {
         "food_name": "Lean Ground Beef (90/10)",
@@ -302,8 +339,13 @@
     "servings": 2.0,
     "cost_minor_per_serving": 22000,
     "cost_currency": "INR",
-    "diet_tags": ["high_protein"],
-    "meal_types": ["lunch", "dinner"],
+    "diet_tags": [
+      "high_protein"
+    ],
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
     "ingredients": [
       {
         "food_name": "Chicken Breast (Raw)",
@@ -351,8 +393,15 @@
     "servings": 1.0,
     "cost_minor_per_serving": 18000,
     "cost_currency": "INR",
-    "diet_tags": ["pescatarian", "high_protein", "dairy_free"],
-    "meal_types": ["lunch", "dinner"],
+    "diet_tags": [
+      "pescatarian",
+      "high_protein",
+      "dairy_free"
+    ],
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
     "ingredients": [
       {
         "food_name": "Canned Tuna in Water",
@@ -400,8 +449,14 @@
     "servings": 1.0,
     "cost_minor_per_serving": 24000,
     "cost_currency": "INR",
-    "diet_tags": ["gluten_free", "high_protein"],
-    "meal_types": ["lunch", "dinner"],
+    "diet_tags": [
+      "gluten_free",
+      "high_protein"
+    ],
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
     "ingredients": [
       {
         "food_name": "Chicken Breast (Raw)",
@@ -449,8 +504,14 @@
     "servings": 2.0,
     "cost_minor_per_serving": 21000,
     "cost_currency": "INR",
-    "diet_tags": ["high_protein", "dairy_free"],
-    "meal_types": ["lunch", "dinner"],
+    "diet_tags": [
+      "high_protein",
+      "dairy_free"
+    ],
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
     "ingredients": [
       {
         "food_name": "Ground Turkey (93/7)",
@@ -498,8 +559,15 @@
     "servings": 1.0,
     "cost_minor_per_serving": 17000,
     "cost_currency": "INR",
-    "diet_tags": ["gluten_free", "dairy_free", "high_protein"],
-    "meal_types": ["lunch", "dinner"],
+    "diet_tags": [
+      "gluten_free",
+      "dairy_free",
+      "high_protein"
+    ],
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
     "ingredients": [
       {
         "food_name": "Chicken Breast (Raw)",
@@ -547,8 +615,15 @@
     "servings": 1.0,
     "cost_minor_per_serving": 21000,
     "cost_currency": "INR",
-    "diet_tags": ["gluten_free", "dairy_free", "high_protein"],
-    "meal_types": ["lunch", "dinner"],
+    "diet_tags": [
+      "gluten_free",
+      "dairy_free",
+      "high_protein"
+    ],
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
     "ingredients": [
       {
         "food_name": "Lean Ground Beef (90/10)",
@@ -596,8 +671,15 @@
     "servings": 1.0,
     "cost_minor_per_serving": 16000,
     "cost_currency": "INR",
-    "diet_tags": ["gluten_free", "dairy_free", "high_protein"],
-    "meal_types": ["lunch", "dinner"],
+    "diet_tags": [
+      "gluten_free",
+      "dairy_free",
+      "high_protein"
+    ],
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
     "ingredients": [
       {
         "food_name": "Ground Turkey (93/7)",
@@ -645,8 +727,15 @@
     "servings": 1.0,
     "cost_minor_per_serving": 9500,
     "cost_currency": "INR",
-    "diet_tags": ["gluten_free", "high_protein", "dairy_free"],
-    "meal_types": ["breakfast", "snack"],
+    "diet_tags": [
+      "gluten_free",
+      "high_protein",
+      "dairy_free"
+    ],
+    "meal_types": [
+      "breakfast",
+      "snack"
+    ],
     "ingredients": [
       {
         "food_name": "Egg White",
@@ -694,8 +783,16 @@
     "servings": 1.0,
     "cost_minor_per_serving": 23000,
     "cost_currency": "INR",
-    "diet_tags": ["pescatarian", "gluten_free", "dairy_free", "high_protein"],
-    "meal_types": ["lunch", "dinner"],
+    "diet_tags": [
+      "pescatarian",
+      "gluten_free",
+      "dairy_free",
+      "high_protein"
+    ],
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
     "ingredients": [
       {
         "food_name": "Shrimp (Raw)",
@@ -743,8 +840,15 @@
     "servings": 1.0,
     "cost_minor_per_serving": 18000,
     "cost_currency": "INR",
-    "diet_tags": ["gluten_free", "dairy_free", "high_protein"],
-    "meal_types": ["lunch", "dinner"],
+    "diet_tags": [
+      "gluten_free",
+      "dairy_free",
+      "high_protein"
+    ],
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
     "ingredients": [
       {
         "food_name": "Chicken Breast (Raw)",
@@ -785,8 +889,14 @@
     "servings": 1.0,
     "cost_minor_per_serving": 28000,
     "cost_currency": "INR",
-    "diet_tags": ["pescatarian", "high_protein"],
-    "meal_types": ["lunch", "dinner"],
+    "diet_tags": [
+      "pescatarian",
+      "high_protein"
+    ],
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
     "ingredients": [
       {
         "food_name": "Atlantic Salmon (Raw)",
@@ -834,8 +944,17 @@
     "servings": 2.0,
     "cost_minor_per_serving": 14000,
     "cost_currency": "INR",
-    "diet_tags": ["vegan", "vegetarian", "gluten_free", "high_protein", "dairy_free"],
-    "meal_types": ["lunch", "dinner"],
+    "diet_tags": [
+      "vegan",
+      "vegetarian",
+      "gluten_free",
+      "high_protein",
+      "dairy_free"
+    ],
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
     "ingredients": [
       {
         "food_name": "Firm Tofu",
@@ -883,8 +1002,14 @@
     "servings": 1.0,
     "cost_minor_per_serving": 22000,
     "cost_currency": "INR",
-    "diet_tags": ["dairy_free", "high_protein"],
-    "meal_types": ["lunch", "dinner"],
+    "diet_tags": [
+      "dairy_free",
+      "high_protein"
+    ],
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
     "ingredients": [
       {
         "food_name": "Lean Ground Beef (90/10)",
@@ -932,8 +1057,14 @@
     "servings": 1.0,
     "cost_minor_per_serving": 12000,
     "cost_currency": "INR",
-    "diet_tags": ["vegetarian", "high_protein"],
-    "meal_types": ["breakfast", "snack"],
+    "diet_tags": [
+      "vegetarian",
+      "high_protein"
+    ],
+    "meal_types": [
+      "breakfast",
+      "snack"
+    ],
     "ingredients": [
       {
         "food_name": "Rolled Oats",
@@ -1096,7 +1227,11 @@
     "servings": 1.0,
     "cost_minor_per_serving": 1900,
     "cost_currency": "INR",
-    "diet_tags": ["vegetarian", "budget_friendly", "vegan"],
+    "diet_tags": [
+      "vegetarian",
+      "budget_friendly",
+      "vegan"
+    ],
     "meal_types": [
       "breakfast",
       "snack"
@@ -1136,7 +1271,6 @@
     "cost_currency": "INR",
     "diet_tags": [
       "vegetarian",
-      "high_protein",
       "budget_friendly"
     ],
     "meal_types": [
@@ -1311,7 +1445,6 @@
     "cost_minor_per_serving": 2400,
     "cost_currency": "INR",
     "diet_tags": [
-      "high_protein",
       "budget_friendly"
     ],
     "meal_types": [
@@ -1375,7 +1508,6 @@
     "diet_tags": [
       "vegetarian",
       "gluten_free",
-      "high_protein",
       "budget_friendly"
     ],
     "meal_types": [
@@ -1440,7 +1572,8 @@
       "vegan",
       "gluten_free",
       "dairy_free",
-      "budget_friendly"
+      "budget_friendly",
+      "high_protein"
     ],
     "meal_types": [
       "snack"
@@ -1527,7 +1660,11 @@
     "servings": 2.0,
     "cost_minor_per_serving": 5300,
     "cost_currency": "INR",
-    "diet_tags": ["vegetarian", "high_protein", "vegan"],
+    "diet_tags": [
+      "vegetarian",
+      "high_protein",
+      "vegan"
+    ],
     "meal_types": [
       "breakfast"
     ],
@@ -1635,8 +1772,7 @@
     "cost_currency": "INR",
     "diet_tags": [
       "vegetarian",
-      "gluten_free",
-      "high_protein"
+      "gluten_free"
     ],
     "meal_types": [
       "breakfast"
@@ -1690,8 +1826,7 @@
     "cost_currency": "INR",
     "diet_tags": [
       "vegetarian",
-      "gluten_free",
-      "high_protein"
+      "gluten_free"
     ],
     "meal_types": [
       "lunch",
@@ -1811,7 +1946,8 @@
     "diet_tags": [
       "vegetarian",
       "gluten_free",
-      "high_protein"
+      "high_protein",
+      "budget_friendly"
     ],
     "meal_types": [
       "lunch",
@@ -1868,7 +2004,6 @@
       "vegan",
       "gluten_free",
       "dairy_free",
-      "high_protein",
       "budget_friendly"
     ],
     "meal_types": [
@@ -1925,7 +2060,8 @@
     "diet_tags": [
       "vegetarian",
       "gluten_free",
-      "budget_friendly"
+      "budget_friendly",
+      "high_protein"
     ],
     "meal_types": [
       "breakfast"
@@ -2092,6 +2228,1339 @@
         "quantity": 60.0,
         "unit": "g",
         "edible_weight_g": 60.0
+      }
+    ]
+  },
+  {
+    "name": "Masala Omelette with Whole Wheat Toast",
+    "cuisine_code": "indian",
+    "instructions": "Whisk the eggs with onion, tomato and spinach. Cook in a lightly oiled pan until set, fold, and serve with toast.",
+    "prep_minutes": 5,
+    "cook_minutes": 10,
+    "servings": 1.0,
+    "cost_minor_per_serving": 6000,
+    "cost_currency": "INR",
+    "diet_tags": [
+      "dairy_free",
+      "high_protein"
+    ],
+    "meal_types": [
+      "breakfast"
+    ],
+    "ingredients": [
+      {
+        "food_name": "Whole Egg",
+        "ingredient_name": "Eggs",
+        "quantity": 150.0,
+        "unit": "g",
+        "edible_weight_g": 150.0
+      },
+      {
+        "food_name": "Yellow Onion (Raw)",
+        "ingredient_name": "Chopped onion",
+        "quantity": 40.0,
+        "unit": "g",
+        "edible_weight_g": 40.0
+      },
+      {
+        "food_name": "Tomato (Raw)",
+        "ingredient_name": "Chopped tomato",
+        "quantity": 50.0,
+        "unit": "g",
+        "edible_weight_g": 50.0
+      },
+      {
+        "food_name": "Spinach (Raw)",
+        "ingredient_name": "Spinach",
+        "quantity": 30.0,
+        "unit": "g",
+        "edible_weight_g": 30.0
+      },
+      {
+        "food_name": "Olive Oil (Extra Virgin)",
+        "ingredient_name": "Oil for the pan",
+        "quantity": 5.0,
+        "unit": "g",
+        "edible_weight_g": 5.0
+      },
+      {
+        "food_name": "Whole Wheat Bread",
+        "ingredient_name": "Toast",
+        "quantity": 64.0,
+        "unit": "g",
+        "edible_weight_g": 64.0
+      }
+    ]
+  },
+  {
+    "name": "Mango Greek Yogurt Parfait",
+    "cuisine_code": "american",
+    "instructions": "Layer yogurt, mango and oats in a glass, top with pumpkin seeds and a drizzle of honey.",
+    "prep_minutes": 5,
+    "cook_minutes": 0,
+    "servings": 1.0,
+    "cost_minor_per_serving": 15000,
+    "cost_currency": "INR",
+    "diet_tags": [
+      "vegetarian",
+      "high_protein"
+    ],
+    "meal_types": [
+      "breakfast",
+      "snack"
+    ],
+    "ingredients": [
+      {
+        "food_name": "Greek Yogurt (Nonfat, Plain)",
+        "ingredient_name": "Greek yogurt",
+        "quantity": 200.0,
+        "unit": "g",
+        "edible_weight_g": 200.0
+      },
+      {
+        "food_name": "Mango (Raw)",
+        "ingredient_name": "Diced mango",
+        "quantity": 120.0,
+        "unit": "g",
+        "edible_weight_g": 120.0
+      },
+      {
+        "food_name": "Rolled Oats",
+        "ingredient_name": "Oats",
+        "quantity": 30.0,
+        "unit": "g",
+        "edible_weight_g": 30.0
+      },
+      {
+        "food_name": "Pumpkin Seeds (Dried)",
+        "ingredient_name": "Pumpkin seeds",
+        "quantity": 10.0,
+        "unit": "g",
+        "edible_weight_g": 10.0
+      },
+      {
+        "food_name": "Honey",
+        "ingredient_name": "Honey",
+        "quantity": 10.0,
+        "unit": "g",
+        "edible_weight_g": 10.0
+      }
+    ]
+  },
+  {
+    "name": "Paneer and Pea Stuffed Paratha with Curd",
+    "cuisine_code": "indian",
+    "instructions": "Knead the atta into a soft dough. Mash peas with paneer and spices, stuff into rolled dough, roll out and roast with ghee. Serve with curd.",
+    "prep_minutes": 20,
+    "cook_minutes": 15,
+    "servings": 2.0,
+    "cost_minor_per_serving": 4500,
+    "cost_currency": "INR",
+    "diet_tags": [
+      "vegetarian",
+      "budget_friendly"
+    ],
+    "meal_types": [
+      "breakfast",
+      "lunch"
+    ],
+    "ingredients": [
+      {
+        "food_name": "Whole Wheat Flour (Atta)",
+        "ingredient_name": "Atta dough",
+        "quantity": 120.0,
+        "unit": "g",
+        "edible_weight_g": 120.0
+      },
+      {
+        "food_name": "Paneer (Indian Cottage Cheese)",
+        "ingredient_name": "Crumbled paneer",
+        "quantity": 80.0,
+        "unit": "g",
+        "edible_weight_g": 80.0
+      },
+      {
+        "food_name": "Green Peas (Raw)",
+        "ingredient_name": "Mashed peas",
+        "quantity": 60.0,
+        "unit": "g",
+        "edible_weight_g": 60.0
+      },
+      {
+        "food_name": "Ghee (Clarified Butter)",
+        "ingredient_name": "Ghee for roasting",
+        "quantity": 10.0,
+        "unit": "g",
+        "edible_weight_g": 10.0
+      },
+      {
+        "food_name": "Curd (Plain Whole-Milk Yogurt)",
+        "ingredient_name": "Curd on the side",
+        "quantity": 150.0,
+        "unit": "g",
+        "edible_weight_g": 150.0
+      }
+    ]
+  },
+  {
+    "name": "Banana Date Oat Smoothie",
+    "cuisine_code": "american",
+    "instructions": "Blend everything until smooth and serve cold.",
+    "prep_minutes": 5,
+    "cook_minutes": 0,
+    "servings": 1.0,
+    "cost_minor_per_serving": 7000,
+    "cost_currency": "INR",
+    "diet_tags": [
+      "vegetarian"
+    ],
+    "meal_types": [
+      "breakfast",
+      "snack"
+    ],
+    "ingredients": [
+      {
+        "food_name": "Whole Milk",
+        "ingredient_name": "Milk",
+        "quantity": 300.0,
+        "unit": "g",
+        "edible_weight_g": 300.0
+      },
+      {
+        "food_name": "Banana (Raw)",
+        "ingredient_name": "Banana",
+        "quantity": 120.0,
+        "unit": "g",
+        "edible_weight_g": 120.0
+      },
+      {
+        "food_name": "Medjool Dates",
+        "ingredient_name": "Pitted dates",
+        "quantity": 24.0,
+        "unit": "g",
+        "edible_weight_g": 24.0
+      },
+      {
+        "food_name": "Rolled Oats",
+        "ingredient_name": "Oats",
+        "quantity": 30.0,
+        "unit": "g",
+        "edible_weight_g": 30.0
+      },
+      {
+        "food_name": "Peanut Butter (Smooth)",
+        "ingredient_name": "Peanut butter",
+        "quantity": 16.0,
+        "unit": "g",
+        "edible_weight_g": 16.0
+      }
+    ]
+  },
+  {
+    "name": "Avocado Egg Toast",
+    "cuisine_code": "american",
+    "instructions": "Toast the bread, spread with avocado mashed with lemon juice, and top with eggs cooked to taste.",
+    "prep_minutes": 5,
+    "cook_minutes": 8,
+    "servings": 1.0,
+    "cost_minor_per_serving": 14000,
+    "cost_currency": "INR",
+    "diet_tags": [
+      "dairy_free",
+      "high_protein"
+    ],
+    "meal_types": [
+      "breakfast"
+    ],
+    "ingredients": [
+      {
+        "food_name": "Whole Wheat Bread",
+        "ingredient_name": "Toast",
+        "quantity": 64.0,
+        "unit": "g",
+        "edible_weight_g": 64.0
+      },
+      {
+        "food_name": "Avocado (Raw)",
+        "ingredient_name": "Mashed avocado",
+        "quantity": 75.0,
+        "unit": "g",
+        "edible_weight_g": 75.0
+      },
+      {
+        "food_name": "Whole Egg",
+        "ingredient_name": "Eggs",
+        "quantity": 100.0,
+        "unit": "g",
+        "edible_weight_g": 100.0
+      },
+      {
+        "food_name": "Lemon Juice (Raw)",
+        "ingredient_name": "Lemon juice",
+        "quantity": 5.0,
+        "unit": "g",
+        "edible_weight_g": 5.0
+      }
+    ]
+  },
+  {
+    "name": "Tofu Veggie Scramble Tacos",
+    "cuisine_code": "mexican",
+    "instructions": "Saute onion and pepper, add crumbled tofu with cumin and chilli, cook until golden, and fill warm tortillas.",
+    "prep_minutes": 5,
+    "cook_minutes": 10,
+    "servings": 1.0,
+    "cost_minor_per_serving": 9000,
+    "cost_currency": "INR",
+    "diet_tags": [
+      "vegan",
+      "gluten_free",
+      "dairy_free",
+      "high_protein"
+    ],
+    "meal_types": [
+      "breakfast",
+      "lunch"
+    ],
+    "ingredients": [
+      {
+        "food_name": "Corn Tortilla",
+        "ingredient_name": "Corn tortillas",
+        "quantity": 60.0,
+        "unit": "g",
+        "edible_weight_g": 60.0
+      },
+      {
+        "food_name": "Firm Tofu",
+        "ingredient_name": "Crumbled tofu",
+        "quantity": 150.0,
+        "unit": "g",
+        "edible_weight_g": 150.0
+      },
+      {
+        "food_name": "Bell Pepper (Red, Raw)",
+        "ingredient_name": "Diced pepper",
+        "quantity": 50.0,
+        "unit": "g",
+        "edible_weight_g": 50.0
+      },
+      {
+        "food_name": "Yellow Onion (Raw)",
+        "ingredient_name": "Diced onion",
+        "quantity": 30.0,
+        "unit": "g",
+        "edible_weight_g": 30.0
+      },
+      {
+        "food_name": "Olive Oil (Extra Virgin)",
+        "ingredient_name": "Oil",
+        "quantity": 5.0,
+        "unit": "g",
+        "edible_weight_g": 5.0
+      }
+    ]
+  },
+  {
+    "name": "Lobia Cucumber Chaat",
+    "cuisine_code": "indian",
+    "instructions": "Toss the lobia with the vegetables, lemon juice, chaat masala and salt.",
+    "prep_minutes": 10,
+    "cook_minutes": 0,
+    "servings": 1.0,
+    "cost_minor_per_serving": 3000,
+    "cost_currency": "INR",
+    "diet_tags": [
+      "vegan",
+      "gluten_free",
+      "dairy_free",
+      "budget_friendly",
+      "high_protein"
+    ],
+    "meal_types": [
+      "snack",
+      "lunch"
+    ],
+    "ingredients": [
+      {
+        "food_name": "Black-Eyed Peas (Lobia, Boiled)",
+        "ingredient_name": "Boiled lobia",
+        "quantity": 150.0,
+        "unit": "g",
+        "edible_weight_g": 150.0
+      },
+      {
+        "food_name": "Cucumber (With Peel, Raw)",
+        "ingredient_name": "Diced cucumber",
+        "quantity": 60.0,
+        "unit": "g",
+        "edible_weight_g": 60.0
+      },
+      {
+        "food_name": "Tomato (Raw)",
+        "ingredient_name": "Diced tomato",
+        "quantity": 40.0,
+        "unit": "g",
+        "edible_weight_g": 40.0
+      },
+      {
+        "food_name": "Yellow Onion (Raw)",
+        "ingredient_name": "Chopped onion",
+        "quantity": 20.0,
+        "unit": "g",
+        "edible_weight_g": 20.0
+      },
+      {
+        "food_name": "Lemon Juice (Raw)",
+        "ingredient_name": "Lemon juice",
+        "quantity": 10.0,
+        "unit": "g",
+        "edible_weight_g": 10.0
+      }
+    ]
+  },
+  {
+    "name": "Edamame Sesame Bowl",
+    "cuisine_code": "east_asian",
+    "instructions": "Warm the edamame, toss with tamari and toasted sesame seeds.",
+    "prep_minutes": 5,
+    "cook_minutes": 5,
+    "servings": 1.0,
+    "cost_minor_per_serving": 12000,
+    "cost_currency": "INR",
+    "diet_tags": [
+      "vegan",
+      "dairy_free",
+      "high_protein"
+    ],
+    "meal_types": [
+      "snack"
+    ],
+    "ingredients": [
+      {
+        "food_name": "Edamame (Frozen, Prepared)",
+        "ingredient_name": "Edamame",
+        "quantity": 155.0,
+        "unit": "g",
+        "edible_weight_g": 155.0
+      },
+      {
+        "food_name": "Sesame Seeds (Whole, Dried)",
+        "ingredient_name": "Toasted sesame",
+        "quantity": 5.0,
+        "unit": "g",
+        "edible_weight_g": 5.0
+      },
+      {
+        "food_name": "Soy Sauce (Tamari)",
+        "ingredient_name": "Tamari",
+        "quantity": 10.0,
+        "unit": "g",
+        "edible_weight_g": 10.0
+      }
+    ]
+  },
+  {
+    "name": "Cottage Cheese Papaya Cup",
+    "cuisine_code": "american",
+    "instructions": "Spoon cottage cheese into a bowl and top with papaya and chopped walnuts.",
+    "prep_minutes": 5,
+    "cook_minutes": 0,
+    "servings": 1.0,
+    "cost_minor_per_serving": 11000,
+    "cost_currency": "INR",
+    "diet_tags": [
+      "vegetarian",
+      "gluten_free",
+      "high_protein"
+    ],
+    "meal_types": [
+      "snack",
+      "breakfast"
+    ],
+    "ingredients": [
+      {
+        "food_name": "Low-Fat Cottage Cheese",
+        "ingredient_name": "Cottage cheese",
+        "quantity": 150.0,
+        "unit": "g",
+        "edible_weight_g": 150.0
+      },
+      {
+        "food_name": "Papaya (Raw)",
+        "ingredient_name": "Papaya cubes",
+        "quantity": 100.0,
+        "unit": "g",
+        "edible_weight_g": 100.0
+      },
+      {
+        "food_name": "Walnuts (Raw)",
+        "ingredient_name": "Walnuts",
+        "quantity": 10.0,
+        "unit": "g",
+        "edible_weight_g": 10.0
+      }
+    ]
+  },
+  {
+    "name": "Cashew Date Energy Bites",
+    "cuisine_code": "indian",
+    "instructions": "Pulse dates, cashews and oats into a sticky mix, stir in chia, and roll into small balls. Chill before eating.",
+    "prep_minutes": 15,
+    "cook_minutes": 0,
+    "servings": 4.0,
+    "cost_minor_per_serving": 3500,
+    "cost_currency": "INR",
+    "diet_tags": [
+      "vegan",
+      "dairy_free",
+      "budget_friendly"
+    ],
+    "meal_types": [
+      "snack"
+    ],
+    "ingredients": [
+      {
+        "food_name": "Medjool Dates",
+        "ingredient_name": "Pitted dates",
+        "quantity": 96.0,
+        "unit": "g",
+        "edible_weight_g": 96.0
+      },
+      {
+        "food_name": "Cashews (Raw)",
+        "ingredient_name": "Cashews",
+        "quantity": 40.0,
+        "unit": "g",
+        "edible_weight_g": 40.0
+      },
+      {
+        "food_name": "Rolled Oats",
+        "ingredient_name": "Oats",
+        "quantity": 40.0,
+        "unit": "g",
+        "edible_weight_g": 40.0
+      },
+      {
+        "food_name": "Chia Seeds",
+        "ingredient_name": "Chia seeds",
+        "quantity": 10.0,
+        "unit": "g",
+        "edible_weight_g": 10.0
+      }
+    ]
+  },
+  {
+    "name": "Chicken Salad Lettuce Cups",
+    "cuisine_code": "american",
+    "instructions": "Poach and shred the chicken, mix with yogurt, cucumber and lemon, and spoon into lettuce leaves.",
+    "prep_minutes": 10,
+    "cook_minutes": 15,
+    "servings": 1.0,
+    "cost_minor_per_serving": 14000,
+    "cost_currency": "INR",
+    "diet_tags": [
+      "gluten_free",
+      "high_protein"
+    ],
+    "meal_types": [
+      "snack",
+      "lunch"
+    ],
+    "ingredients": [
+      {
+        "food_name": "Chicken Breast (Raw)",
+        "ingredient_name": "Chicken breast",
+        "quantity": 150.0,
+        "unit": "g",
+        "edible_weight_g": 150.0
+      },
+      {
+        "food_name": "Greek Yogurt (Nonfat, Plain)",
+        "ingredient_name": "Greek yogurt dressing",
+        "quantity": 50.0,
+        "unit": "g",
+        "edible_weight_g": 50.0
+      },
+      {
+        "food_name": "Romaine Lettuce (Raw)",
+        "ingredient_name": "Romaine leaves",
+        "quantity": 60.0,
+        "unit": "g",
+        "edible_weight_g": 60.0
+      },
+      {
+        "food_name": "Cucumber (With Peel, Raw)",
+        "ingredient_name": "Diced cucumber",
+        "quantity": 40.0,
+        "unit": "g",
+        "edible_weight_g": 40.0
+      },
+      {
+        "food_name": "Lemon Juice (Raw)",
+        "ingredient_name": "Lemon juice",
+        "quantity": 5.0,
+        "unit": "g",
+        "edible_weight_g": 5.0
+      }
+    ]
+  },
+  {
+    "name": "Mutton Keema Matar with Atta Roti",
+    "cuisine_code": "indian",
+    "instructions": "Brown onion, ginger and garlic in ghee, add keema and cook through, then tomatoes, spices and peas until thick. Serve with rotis.",
+    "prep_minutes": 15,
+    "cook_minutes": 35,
+    "servings": 2.0,
+    "cost_minor_per_serving": 18000,
+    "cost_currency": "INR",
+    "diet_tags": [],
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
+    "ingredients": [
+      {
+        "food_name": "Ground Lamb / Mutton Keema (Raw)",
+        "ingredient_name": "Mutton keema",
+        "quantity": 250.0,
+        "unit": "g",
+        "edible_weight_g": 250.0
+      },
+      {
+        "food_name": "Green Peas (Raw)",
+        "ingredient_name": "Peas",
+        "quantity": 120.0,
+        "unit": "g",
+        "edible_weight_g": 120.0
+      },
+      {
+        "food_name": "Yellow Onion (Raw)",
+        "ingredient_name": "Chopped onion",
+        "quantity": 80.0,
+        "unit": "g",
+        "edible_weight_g": 80.0
+      },
+      {
+        "food_name": "Tomato (Raw)",
+        "ingredient_name": "Chopped tomato",
+        "quantity": 100.0,
+        "unit": "g",
+        "edible_weight_g": 100.0
+      },
+      {
+        "food_name": "Ginger Root (Raw)",
+        "ingredient_name": "Ginger",
+        "quantity": 10.0,
+        "unit": "g",
+        "edible_weight_g": 10.0
+      },
+      {
+        "food_name": "Garlic (Raw)",
+        "ingredient_name": "Garlic",
+        "quantity": 10.0,
+        "unit": "g",
+        "edible_weight_g": 10.0
+      },
+      {
+        "food_name": "Ghee (Clarified Butter)",
+        "ingredient_name": "Ghee",
+        "quantity": 10.0,
+        "unit": "g",
+        "edible_weight_g": 10.0
+      },
+      {
+        "food_name": "Whole Wheat Flour (Atta)",
+        "ingredient_name": "Atta for rotis",
+        "quantity": 120.0,
+        "unit": "g",
+        "edible_weight_g": 120.0
+      }
+    ]
+  },
+  {
+    "name": "Chicken Thigh Curry with Basmati Rice",
+    "cuisine_code": "indian",
+    "instructions": "Marinate chicken in curd and spices, brown onions in ghee with ginger and garlic, add tomato and chicken and simmer until tender. Serve with rice.",
+    "prep_minutes": 15,
+    "cook_minutes": 35,
+    "servings": 2.0,
+    "cost_minor_per_serving": 13000,
+    "cost_currency": "INR",
+    "diet_tags": [
+      "gluten_free",
+      "high_protein"
+    ],
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
+    "ingredients": [
+      {
+        "food_name": "Chicken Thigh (Raw, Skinless)",
+        "ingredient_name": "Chicken thighs",
+        "quantity": 300.0,
+        "unit": "g",
+        "edible_weight_g": 300.0
+      },
+      {
+        "food_name": "Yellow Onion (Raw)",
+        "ingredient_name": "Sliced onion",
+        "quantity": 100.0,
+        "unit": "g",
+        "edible_weight_g": 100.0
+      },
+      {
+        "food_name": "Tomato (Raw)",
+        "ingredient_name": "Pureed tomato",
+        "quantity": 120.0,
+        "unit": "g",
+        "edible_weight_g": 120.0
+      },
+      {
+        "food_name": "Curd (Plain Whole-Milk Yogurt)",
+        "ingredient_name": "Curd",
+        "quantity": 60.0,
+        "unit": "g",
+        "edible_weight_g": 60.0
+      },
+      {
+        "food_name": "Ginger Root (Raw)",
+        "ingredient_name": "Ginger",
+        "quantity": 10.0,
+        "unit": "g",
+        "edible_weight_g": 10.0
+      },
+      {
+        "food_name": "Garlic (Raw)",
+        "ingredient_name": "Garlic",
+        "quantity": 10.0,
+        "unit": "g",
+        "edible_weight_g": 10.0
+      },
+      {
+        "food_name": "Ghee (Clarified Butter)",
+        "ingredient_name": "Ghee",
+        "quantity": 10.0,
+        "unit": "g",
+        "edible_weight_g": 10.0
+      },
+      {
+        "food_name": "White Basmati Rice (Raw)",
+        "ingredient_name": "Basmati rice",
+        "quantity": 150.0,
+        "unit": "g",
+        "edible_weight_g": 150.0
+      }
+    ]
+  },
+  {
+    "name": "Bhindi Masala with Toor Dal and Roti",
+    "cuisine_code": "indian",
+    "instructions": "Stir-fry bhindi in ghee until no longer sticky, add onion, tomato and spices. Serve with toor dal and rotis.",
+    "prep_minutes": 15,
+    "cook_minutes": 25,
+    "servings": 2.0,
+    "cost_minor_per_serving": 4500,
+    "cost_currency": "INR",
+    "diet_tags": [
+      "vegetarian",
+      "budget_friendly"
+    ],
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
+    "ingredients": [
+      {
+        "food_name": "Okra (Bhindi, Raw)",
+        "ingredient_name": "Sliced bhindi",
+        "quantity": 250.0,
+        "unit": "g",
+        "edible_weight_g": 250.0
+      },
+      {
+        "food_name": "Yellow Onion (Raw)",
+        "ingredient_name": "Onion",
+        "quantity": 60.0,
+        "unit": "g",
+        "edible_weight_g": 60.0
+      },
+      {
+        "food_name": "Tomato (Raw)",
+        "ingredient_name": "Tomato",
+        "quantity": 80.0,
+        "unit": "g",
+        "edible_weight_g": 80.0
+      },
+      {
+        "food_name": "Ghee (Clarified Butter)",
+        "ingredient_name": "Ghee",
+        "quantity": 10.0,
+        "unit": "g",
+        "edible_weight_g": 10.0
+      },
+      {
+        "food_name": "Yellow Lentils (Toor Dal, Boiled)",
+        "ingredient_name": "Cooked toor dal",
+        "quantity": 200.0,
+        "unit": "g",
+        "edible_weight_g": 200.0
+      },
+      {
+        "food_name": "Whole Wheat Flour (Atta)",
+        "ingredient_name": "Atta for rotis",
+        "quantity": 100.0,
+        "unit": "g",
+        "edible_weight_g": 100.0
+      }
+    ]
+  },
+  {
+    "name": "Aloo Gobi Chana Bowl",
+    "cuisine_code": "indian",
+    "instructions": "Cook potato and cauliflower in ghee with turmeric and cumin, add onion, tomato and chana, cover and cook until tender.",
+    "prep_minutes": 15,
+    "cook_minutes": 25,
+    "servings": 2.0,
+    "cost_minor_per_serving": 4000,
+    "cost_currency": "INR",
+    "diet_tags": [
+      "vegetarian",
+      "gluten_free",
+      "budget_friendly"
+    ],
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
+    "ingredients": [
+      {
+        "food_name": "Cauliflower (Raw)",
+        "ingredient_name": "Cauliflower florets",
+        "quantity": 250.0,
+        "unit": "g",
+        "edible_weight_g": 250.0
+      },
+      {
+        "food_name": "Russet Potato (Raw)",
+        "ingredient_name": "Diced potato",
+        "quantity": 150.0,
+        "unit": "g",
+        "edible_weight_g": 150.0
+      },
+      {
+        "food_name": "Chickpeas (Chana, Boiled)",
+        "ingredient_name": "Boiled chana",
+        "quantity": 150.0,
+        "unit": "g",
+        "edible_weight_g": 150.0
+      },
+      {
+        "food_name": "Yellow Onion (Raw)",
+        "ingredient_name": "Onion",
+        "quantity": 60.0,
+        "unit": "g",
+        "edible_weight_g": 60.0
+      },
+      {
+        "food_name": "Tomato (Raw)",
+        "ingredient_name": "Tomato",
+        "quantity": 80.0,
+        "unit": "g",
+        "edible_weight_g": 80.0
+      },
+      {
+        "food_name": "Ghee (Clarified Butter)",
+        "ingredient_name": "Ghee",
+        "quantity": 10.0,
+        "unit": "g",
+        "edible_weight_g": 10.0
+      }
+    ]
+  },
+  {
+    "name": "Lemon Garlic Cod with Quinoa and Zucchini",
+    "cuisine_code": "american",
+    "instructions": "Simmer quinoa until fluffy. Pan-sear cod and zucchini in olive oil with garlic, finish with lemon and serve over quinoa.",
+    "prep_minutes": 10,
+    "cook_minutes": 25,
+    "servings": 2.0,
+    "cost_minor_per_serving": 22000,
+    "cost_currency": "INR",
+    "diet_tags": [
+      "pescatarian",
+      "gluten_free",
+      "dairy_free",
+      "high_protein"
+    ],
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
+    "ingredients": [
+      {
+        "food_name": "Atlantic Cod (Raw)",
+        "ingredient_name": "Cod fillets",
+        "quantity": 300.0,
+        "unit": "g",
+        "edible_weight_g": 300.0
+      },
+      {
+        "food_name": "Quinoa (Raw)",
+        "ingredient_name": "Quinoa",
+        "quantity": 120.0,
+        "unit": "g",
+        "edible_weight_g": 120.0
+      },
+      {
+        "food_name": "Zucchini (Raw)",
+        "ingredient_name": "Sliced zucchini",
+        "quantity": 250.0,
+        "unit": "g",
+        "edible_weight_g": 250.0
+      },
+      {
+        "food_name": "Olive Oil (Extra Virgin)",
+        "ingredient_name": "Olive oil",
+        "quantity": 15.0,
+        "unit": "g",
+        "edible_weight_g": 15.0
+      },
+      {
+        "food_name": "Garlic (Raw)",
+        "ingredient_name": "Garlic",
+        "quantity": 8.0,
+        "unit": "g",
+        "edible_weight_g": 8.0
+      },
+      {
+        "food_name": "Lemon Juice (Raw)",
+        "ingredient_name": "Lemon juice",
+        "quantity": 20.0,
+        "unit": "g",
+        "edible_weight_g": 20.0
+      }
+    ]
+  },
+  {
+    "name": "Tilapia Fish Curry with Brown Rice",
+    "cuisine_code": "indian",
+    "instructions": "Cook onion, ginger and garlic in coconut oil, add tomato and spices to make a gravy, then simmer the fish until flaky. Serve with brown rice.",
+    "prep_minutes": 15,
+    "cook_minutes": 30,
+    "servings": 2.0,
+    "cost_minor_per_serving": 16000,
+    "cost_currency": "INR",
+    "diet_tags": [
+      "pescatarian",
+      "gluten_free",
+      "dairy_free",
+      "high_protein"
+    ],
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
+    "ingredients": [
+      {
+        "food_name": "Tilapia (Raw)",
+        "ingredient_name": "Tilapia pieces",
+        "quantity": 300.0,
+        "unit": "g",
+        "edible_weight_g": 300.0
+      },
+      {
+        "food_name": "Coconut Oil",
+        "ingredient_name": "Coconut oil",
+        "quantity": 10.0,
+        "unit": "g",
+        "edible_weight_g": 10.0
+      },
+      {
+        "food_name": "Yellow Onion (Raw)",
+        "ingredient_name": "Onion",
+        "quantity": 80.0,
+        "unit": "g",
+        "edible_weight_g": 80.0
+      },
+      {
+        "food_name": "Tomato (Raw)",
+        "ingredient_name": "Tomato",
+        "quantity": 120.0,
+        "unit": "g",
+        "edible_weight_g": 120.0
+      },
+      {
+        "food_name": "Ginger Root (Raw)",
+        "ingredient_name": "Ginger",
+        "quantity": 8.0,
+        "unit": "g",
+        "edible_weight_g": 8.0
+      },
+      {
+        "food_name": "Garlic (Raw)",
+        "ingredient_name": "Garlic",
+        "quantity": 8.0,
+        "unit": "g",
+        "edible_weight_g": 8.0
+      },
+      {
+        "food_name": "Brown Rice (Raw)",
+        "ingredient_name": "Brown rice",
+        "quantity": 150.0,
+        "unit": "g",
+        "edible_weight_g": 150.0
+      }
+    ]
+  },
+  {
+    "name": "Chicken Mushroom Whole Wheat Pasta",
+    "cuisine_code": "italian",
+    "instructions": "Boil the pasta. Sear chicken and mushrooms in olive oil with garlic, add milk and parmesan to make a light sauce, and toss with pasta.",
+    "prep_minutes": 10,
+    "cook_minutes": 20,
+    "servings": 2.0,
+    "cost_minor_per_serving": 17000,
+    "cost_currency": "INR",
+    "diet_tags": [
+      "high_protein"
+    ],
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
+    "ingredients": [
+      {
+        "food_name": "Chicken Breast (Raw)",
+        "ingredient_name": "Chicken breast",
+        "quantity": 250.0,
+        "unit": "g",
+        "edible_weight_g": 250.0
+      },
+      {
+        "food_name": "White Mushrooms (Raw)",
+        "ingredient_name": "Sliced mushrooms",
+        "quantity": 150.0,
+        "unit": "g",
+        "edible_weight_g": 150.0
+      },
+      {
+        "food_name": "Whole Wheat Pasta",
+        "ingredient_name": "Whole wheat pasta",
+        "quantity": 160.0,
+        "unit": "g",
+        "edible_weight_g": 160.0
+      },
+      {
+        "food_name": "Skim Milk",
+        "ingredient_name": "Milk for the sauce",
+        "quantity": 150.0,
+        "unit": "g",
+        "edible_weight_g": 150.0
+      },
+      {
+        "food_name": "Parmesan Cheese (Grated)",
+        "ingredient_name": "Parmesan",
+        "quantity": 20.0,
+        "unit": "g",
+        "edible_weight_g": 20.0
+      },
+      {
+        "food_name": "Garlic (Raw)",
+        "ingredient_name": "Garlic",
+        "quantity": 6.0,
+        "unit": "g",
+        "edible_weight_g": 6.0
+      },
+      {
+        "food_name": "Olive Oil (Extra Virgin)",
+        "ingredient_name": "Olive oil",
+        "quantity": 10.0,
+        "unit": "g",
+        "edible_weight_g": 10.0
+      }
+    ]
+  },
+  {
+    "name": "Chicken Caprese Salad",
+    "cuisine_code": "italian",
+    "instructions": "Grill the chicken and slice. Arrange over romaine with tomato and mozzarella, dress with olive oil and basil.",
+    "prep_minutes": 10,
+    "cook_minutes": 15,
+    "servings": 1.0,
+    "cost_minor_per_serving": 19000,
+    "cost_currency": "INR",
+    "diet_tags": [
+      "gluten_free",
+      "high_protein"
+    ],
+    "meal_types": [
+      "lunch"
+    ],
+    "ingredients": [
+      {
+        "food_name": "Chicken Breast (Raw)",
+        "ingredient_name": "Chicken breast",
+        "quantity": 150.0,
+        "unit": "g",
+        "edible_weight_g": 150.0
+      },
+      {
+        "food_name": "Mozzarella (Part Skim)",
+        "ingredient_name": "Mozzarella",
+        "quantity": 60.0,
+        "unit": "g",
+        "edible_weight_g": 60.0
+      },
+      {
+        "food_name": "Tomato (Raw)",
+        "ingredient_name": "Sliced tomato",
+        "quantity": 120.0,
+        "unit": "g",
+        "edible_weight_g": 120.0
+      },
+      {
+        "food_name": "Romaine Lettuce (Raw)",
+        "ingredient_name": "Romaine",
+        "quantity": 60.0,
+        "unit": "g",
+        "edible_weight_g": 60.0
+      },
+      {
+        "food_name": "Olive Oil (Extra Virgin)",
+        "ingredient_name": "Olive oil",
+        "quantity": 10.0,
+        "unit": "g",
+        "edible_weight_g": 10.0
+      }
+    ]
+  },
+  {
+    "name": "Turkey Taco Bowl with Corn and Black Beans",
+    "cuisine_code": "mexican",
+    "instructions": "Cook rice. Brown the turkey with taco spices, warm beans and corn, and build bowls topped with tomato salsa and avocado.",
+    "prep_minutes": 15,
+    "cook_minutes": 25,
+    "servings": 2.0,
+    "cost_minor_per_serving": 20000,
+    "cost_currency": "INR",
+    "diet_tags": [
+      "gluten_free",
+      "dairy_free",
+      "high_protein"
+    ],
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
+    "ingredients": [
+      {
+        "food_name": "Ground Turkey (93/7)",
+        "ingredient_name": "Ground turkey",
+        "quantity": 250.0,
+        "unit": "g",
+        "edible_weight_g": 250.0
+      },
+      {
+        "food_name": "Black Beans (Boiled)",
+        "ingredient_name": "Black beans",
+        "quantity": 200.0,
+        "unit": "g",
+        "edible_weight_g": 200.0
+      },
+      {
+        "food_name": "Sweet Corn (Yellow, Raw)",
+        "ingredient_name": "Corn",
+        "quantity": 100.0,
+        "unit": "g",
+        "edible_weight_g": 100.0
+      },
+      {
+        "food_name": "Brown Rice (Raw)",
+        "ingredient_name": "Brown rice",
+        "quantity": 120.0,
+        "unit": "g",
+        "edible_weight_g": 120.0
+      },
+      {
+        "food_name": "Tomato (Raw)",
+        "ingredient_name": "Salsa tomato",
+        "quantity": 100.0,
+        "unit": "g",
+        "edible_weight_g": 100.0
+      },
+      {
+        "food_name": "Avocado (Raw)",
+        "ingredient_name": "Avocado",
+        "quantity": 75.0,
+        "unit": "g",
+        "edible_weight_g": 75.0
+      },
+      {
+        "food_name": "Lemon Juice (Raw)",
+        "ingredient_name": "Lime or lemon juice",
+        "quantity": 10.0,
+        "unit": "g",
+        "edible_weight_g": 10.0
+      }
+    ]
+  },
+  {
+    "name": "Sesame Chicken Rice Noodle Stir-Fry",
+    "cuisine_code": "east_asian",
+    "instructions": "Stir-fry chicken in a hot pan, add ginger, garlic and vegetables, then noodles and tamari. Finish with sesame seeds.",
+    "prep_minutes": 15,
+    "cook_minutes": 15,
+    "servings": 2.0,
+    "cost_minor_per_serving": 16000,
+    "cost_currency": "INR",
+    "diet_tags": [
+      "dairy_free",
+      "high_protein"
+    ],
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
+    "ingredients": [
+      {
+        "food_name": "Chicken Breast (Raw)",
+        "ingredient_name": "Sliced chicken",
+        "quantity": 250.0,
+        "unit": "g",
+        "edible_weight_g": 250.0
+      },
+      {
+        "food_name": "Rice Noodles (Cooked)",
+        "ingredient_name": "Rice noodles",
+        "quantity": 350.0,
+        "unit": "g",
+        "edible_weight_g": 350.0
+      },
+      {
+        "food_name": "Cabbage (Raw)",
+        "ingredient_name": "Shredded cabbage",
+        "quantity": 150.0,
+        "unit": "g",
+        "edible_weight_g": 150.0
+      },
+      {
+        "food_name": "Carrots (Raw)",
+        "ingredient_name": "Carrot strips",
+        "quantity": 80.0,
+        "unit": "g",
+        "edible_weight_g": 80.0
+      },
+      {
+        "food_name": "Soy Sauce (Tamari)",
+        "ingredient_name": "Tamari",
+        "quantity": 20.0,
+        "unit": "g",
+        "edible_weight_g": 20.0
+      },
+      {
+        "food_name": "Sesame Seeds (Whole, Dried)",
+        "ingredient_name": "Sesame seeds",
+        "quantity": 8.0,
+        "unit": "g",
+        "edible_weight_g": 8.0
+      },
+      {
+        "food_name": "Ginger Root (Raw)",
+        "ingredient_name": "Ginger",
+        "quantity": 8.0,
+        "unit": "g",
+        "edible_weight_g": 8.0
+      },
+      {
+        "food_name": "Garlic (Raw)",
+        "ingredient_name": "Garlic",
+        "quantity": 6.0,
+        "unit": "g",
+        "edible_weight_g": 6.0
+      },
+      {
+        "food_name": "Olive Oil (Extra Virgin)",
+        "ingredient_name": "Oil",
+        "quantity": 10.0,
+        "unit": "g",
+        "edible_weight_g": 10.0
+      }
+    ]
+  },
+  {
+    "name": "Tofu Vegetable Fried Rice",
+    "cuisine_code": "east_asian",
+    "instructions": "Fry tofu until golden, add vegetables, then the cold rice and tamari, tossing over high heat. Finish with sesame seeds.",
+    "prep_minutes": 15,
+    "cook_minutes": 15,
+    "servings": 2.0,
+    "cost_minor_per_serving": 5500,
+    "cost_currency": "INR",
+    "diet_tags": [
+      "vegan",
+      "dairy_free"
+    ],
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
+    "ingredients": [
+      {
+        "food_name": "Firm Tofu",
+        "ingredient_name": "Cubed tofu",
+        "quantity": 200.0,
+        "unit": "g",
+        "edible_weight_g": 200.0
+      },
+      {
+        "food_name": "White Basmati Rice (Raw)",
+        "ingredient_name": "Rice (cooked a day ahead)",
+        "quantity": 150.0,
+        "unit": "g",
+        "edible_weight_g": 150.0
+      },
+      {
+        "food_name": "Green Peas (Raw)",
+        "ingredient_name": "Peas",
+        "quantity": 80.0,
+        "unit": "g",
+        "edible_weight_g": 80.0
+      },
+      {
+        "food_name": "Carrots (Raw)",
+        "ingredient_name": "Diced carrot",
+        "quantity": 60.0,
+        "unit": "g",
+        "edible_weight_g": 60.0
+      },
+      {
+        "food_name": "Cabbage (Raw)",
+        "ingredient_name": "Shredded cabbage",
+        "quantity": 80.0,
+        "unit": "g",
+        "edible_weight_g": 80.0
+      },
+      {
+        "food_name": "Soy Sauce (Tamari)",
+        "ingredient_name": "Tamari",
+        "quantity": 15.0,
+        "unit": "g",
+        "edible_weight_g": 15.0
+      },
+      {
+        "food_name": "Sesame Seeds (Whole, Dried)",
+        "ingredient_name": "Sesame seeds",
+        "quantity": 5.0,
+        "unit": "g",
+        "edible_weight_g": 5.0
+      },
+      {
+        "food_name": "Olive Oil (Extra Virgin)",
+        "ingredient_name": "Oil",
+        "quantity": 10.0,
+        "unit": "g",
+        "edible_weight_g": 10.0
       }
     ]
   }
