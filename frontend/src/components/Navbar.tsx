@@ -91,7 +91,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         position: 'sticky',
         top: 0,
         zIndex: 50,
-        boxShadow: '0 8px 32px rgba(0, 0, 0, 0.5)',
+        boxShadow: '0 8px 32px rgba(120, 40, 20, 0.14)',
       }}
     >
       {/* Informational Disclaimer (AC-28, S1) */}

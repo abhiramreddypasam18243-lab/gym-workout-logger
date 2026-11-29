@@ -463,7 +463,7 @@ export const ProfileSettings: React.FC = () => {
           style={{
             position: 'fixed',
             inset: 0,
-            backgroundColor: 'rgba(0, 0, 0, 0.8)',
+            backgroundColor: 'rgba(42, 20, 16, 0.32)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',

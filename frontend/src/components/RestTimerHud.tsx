@@ -143,7 +143,7 @@ export const RestTimerHud: React.FC = () => {
             cursor: 'pointer',
             boxShadow: isRunning
               ? '0 8px 24px color-mix(in srgb, var(--accent-primary) 35%, transparent), 0 0 12px color-mix(in srgb, var(--accent-primary) 20%, transparent)'
-              : '0 8px 20px rgba(0, 0, 0, 0.4)',
+              : '0 8px 20px rgba(120, 40, 20, 0.14)',
             transition: 'all 0.25s cubic-bezier(0.16, 1, 0.3, 1)',
             transform: isRunning ? 'scale(1.02)' : 'none',
           }}
@@ -190,7 +190,7 @@ export const RestTimerHud: React.FC = () => {
               : '1px solid rgba(255, 255, 255, 0.12)',
             boxShadow: justFinished
               ? '0 16px 40px color-mix(in srgb, var(--accent-emerald) 25%, transparent), 0 0 20px color-mix(in srgb, var(--accent-emerald) 20%, transparent)'
-              : '0 20px 48px rgba(0, 0, 0, 0.7), 0 0 24px color-mix(in srgb, var(--accent-primary) 15%, transparent)',
+              : '0 20px 48px rgba(42, 20, 16, 0.32), 0 0 24px color-mix(in srgb, var(--accent-primary) 15%, transparent)',
             borderRadius: 'var(--radius-sm)',
             animation: 'fadeInUp 0.25s cubic-bezier(0.16, 1, 0.3, 1)',
           }}
