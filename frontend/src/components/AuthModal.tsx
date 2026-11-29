@@ -26,9 +26,13 @@ export const AuthModal: React.FC = () => {
       return
     }
 
-    // Password validation (SEC1, AC-02: 12-128 characters)
-    if (password.length < 12 || password.length > 128) {
-      setFieldErrors({ password: 'Password must be between 12 and 128 characters' })
+    // New passwords must be 6 to 128 characters (SEC1, AC-02); signing in only needs one
+    if (mode === 'register' && (password.length < 6 || password.length > 128)) {
+      setFieldErrors({ password: 'Password must be between 6 and 128 characters' })
+      return
+    }
+    if (!password) {
+      setFieldErrors({ password: 'Please enter your password' })
       return
     }
 
@@ -155,13 +159,13 @@ export const AuthModal: React.FC = () => {
           <div className="form-group">
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <label className="form-label" htmlFor="auth-password">Password</label>
-              <span style={{ fontSize: '0.75rem', color: 'var(--text-dim)' }}>12–128 chars</span>
+              <span style={{ fontSize: '0.75rem', color: 'var(--text-dim)' }}>6–128 chars</span>
             </div>
             <input
               id="auth-password"
               type="password"
               className="form-input"
-              placeholder="Minimum 12 characters"
+              placeholder="Minimum 6 characters"
               value={password}
               aria-describedby={fieldErrors.password ? 'auth-password-error' : undefined}
               aria-invalid={!!fieldErrors.password}

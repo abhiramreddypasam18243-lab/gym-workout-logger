@@ -318,7 +318,7 @@ Every screen has **loading, empty and error states**. Forms show field-level err
 
 | ID | Requirement |
 | --- | --- |
-| **SEC1 Passwords** | Hashed with **Argon2id**; minimum 12 and maximum 128 characters; plaintext never stored, logged or returned. |
+| **SEC1 Passwords** | Hashed with **Argon2id**; minimum 6 and maximum 128 characters (lowered from 12 by D-41); plaintext never stored, logged or returned. |
 | **SEC2 Sessions** | Server-side, revocable sessions in an `HttpOnly`, `SameSite=Lax` cookie that is `Secure` whenever served over TLS; logout and account deletion revoke them. |
 | **SEC3 CSRF** | Every non-GET request must carry a CSRF token (double-submit) or fail with `csrf_failed`. |
 | **SEC4 Authorisation** | Ownership is enforced in every service and repository call, never only in the UI. Foreign resources return 404. |
@@ -377,7 +377,7 @@ Dates and clocks in tests are injected, so results are deterministic.
 
 ### Accounts and security
 - [ ] **AC-01** (SEC1) Registering stores an Argon2id hash (the stored value starts with `$argon2id$`), never returns or logs the password, and returns 409 `email_taken` for a duplicate email, compared case-insensitively (`A@x.com` and `a@x.com` conflict).
-- [ ] **AC-02** (SEC1) A password of 11 characters is rejected with 422; 12 and 128 characters are accepted; 129 is rejected.
+- [ ] **AC-02** (SEC1, D-41) A password of 5 characters is rejected with 422; 6 and 128 characters are accepted; 129 is rejected.
 - [ ] **AC-03** (SEC2, SEC5) Login sets an `HttpOnly`, `SameSite=Lax` cookie (and `Secure` over TLS); a wrong email and a wrong password return the same status and body (`invalid_credentials`).
 - [ ] **AC-04** (SEC6) The 6th failed login within 15 minutes for one account returns 429 with `Retry-After`; after the window passes (injected clock) a correct login succeeds.
 - [ ] **AC-05** (SEC2) After logout, the old session cookie returns 401 on every endpoint.

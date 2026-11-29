@@ -49,13 +49,13 @@ async def register(
             },
         )
 
-    # Validate password length (AC-02: 12-128 chars)
+    # Validate password length (AC-02: 6-128 chars)
     if not validate_password_length(payload.password):
         raise HTTPException(
             status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
             detail={
                 "code": "invalid_password_length",
-                "message": "Password must be 12 to 128 characters",
+                "message": "Password must be 6 to 128 characters",
             },
         )
 
