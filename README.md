@@ -32,7 +32,7 @@ The interface uses a bold, sporty design system (`frontend/src/index.css`):
 - **Backend:** Python 3.12, FastAPI, SQLAlchemy 2 (async), Alembic, PostgreSQL 16 / SQLite (aiosqlite)
 - **Frontend:** React 19, TypeScript, Vite, Web Audio API, Vanilla CSS Design System
 - **Security & Quality:** Argon2id password hashing, HttpOnly session cookies, SameSite=Lax, CSRF token validation, non-root Docker container (`appuser`), 118 pytest cases run against PostgreSQL 16, zero pip-audit vulnerabilities.
-- **Infrastructure:** Docker Compose, Render single-container full-stack deployment, GitHub Actions CI.
+- **Infrastructure:** Docker Compose, Render single-container full-stack deployment, Azure App Service + Azure Database for PostgreSQL (`deploy/azure.ps1`, see `deploy/AZURE.md`), GitHub Actions CI.
 
 ---
 

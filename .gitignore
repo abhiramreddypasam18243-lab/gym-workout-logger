@@ -51,3 +51,6 @@ certs/
 *.crt
 *.key
 
+
+# Azure deploy state (app name, plan, server; no secrets)
+deploy/.azure-app.json
