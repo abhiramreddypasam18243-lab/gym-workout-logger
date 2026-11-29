@@ -15,6 +15,7 @@ from app.api.deps import (
     verify_csrf,
 )
 from app.domain.allergens import EU_ALLERGENS, normalize_allergen
+from app.domain.exercises import normalize_equipment, normalize_muscle
 from app.domain.nutrients import (
     NutrientProfile,
     RecipeIngredientInput,
@@ -75,10 +76,19 @@ async def list_exercises(
 
     if q:
         stmt = stmt.where(Exercise.name.ilike(f"%{q.strip()}%"))
+    # Aliases such as "quadriceps" find "quads" (D-39); an unknown name simply matches nothing
     if muscle:
-        stmt = stmt.where(Exercise.primary_muscle.ilike(muscle.strip()))
+        try:
+            muscle = normalize_muscle(muscle)
+        except ValueError:
+            muscle = muscle.strip()
+        stmt = stmt.where(Exercise.primary_muscle.ilike(muscle))
     if equipment:
-        stmt = stmt.where(Exercise.equipment.ilike(equipment.strip()))
+        try:
+            equipment = normalize_equipment(equipment)
+        except ValueError:
+            equipment = equipment.strip()
+        stmt = stmt.where(Exercise.equipment.ilike(equipment))
 
     stmt = stmt.order_by(Exercise.name.asc()).offset(offset).limit(limit)
     result = await db.execute(stmt)
@@ -125,9 +135,9 @@ async def create_custom_exercise(
 
     exercise = Exercise(
         name=clean_name,
-        primary_muscle=payload.primary_muscle.strip(),
-        equipment=payload.equipment.strip(),
-        movement_pattern=payload.movement_pattern.strip(),
+        primary_muscle=payload.primary_muscle,
+        equipment=payload.equipment,
+        movement_pattern=payload.movement_pattern,
         instructions=payload.instructions.strip() if payload.instructions else None,
         is_custom=True,
         owner_user_id=current_user.id,

@@ -172,8 +172,15 @@ export const api = {
     if (params?.q) query.set('q', params.q)
     if (params?.muscle) query.set('muscle', params.muscle)
     if (params?.equipment) query.set('equipment', params.equipment)
-    const qs = query.toString() ? `?${query.toString()}` : ''
-    return request<Exercise[]>(`/api/exercises${qs}`)
+    // The API pages at 100 at most; fetch every page so no exercise is cut off
+    const all: Exercise[] = []
+    for (let offset = 0; ; offset += 100) {
+      query.set('limit', '100')
+      query.set('offset', String(offset))
+      const page = await request<Exercise[]>(`/api/exercises?${query.toString()}`)
+      all.push(...page)
+      if (page.length < 100) return all
+    }
   },
 
   async createExercise(exercise: {
@@ -258,11 +265,10 @@ export const api = {
     description?: string
     exercises: {
       exercise_id: string
-      order_in_routine: number
+      order_index: number
       target_sets: number
       rep_min: number
       rep_max: number
-      notes?: string
     }[]
   }): Promise<Routine> {
     return request<Routine>('/api/routines', {

@@ -32,6 +32,7 @@ from app.services.security import (
     validate_password_length,
     verify_password,
 )
+from tests.test_acceptance_gaps import anon_client, session_factory  # noqa: F401
 
 
 def test_ac_01_argon2id_hashing():
@@ -55,16 +56,16 @@ def test_ac_01_case_insensitive_email_normalization():
 
 
 def test_ac_02_password_length_boundaries():
-    """AC-02: 11 rejected, 12 and 128 accepted, 129 rejected."""
-    # 11 characters -> rejected
-    assert validate_password_length("a" * 11) is False
+    """AC-02 (D-41): 5 rejected, 6 and 128 accepted, 129 rejected."""
+    # 5 characters -> rejected
+    assert validate_password_length("a" * 5) is False
     with pytest.raises(ValidationError):
-        RegisterRequest(email="user@example.com", password="a" * 11)
+        RegisterRequest(email="user@example.com", password="a" * 5)
 
-    # 12 characters -> accepted
-    assert validate_password_length("a" * 12) is True
-    reg12 = RegisterRequest(email="user@example.com", password="a" * 12)
-    assert len(reg12.password) == 12
+    # 6 characters -> accepted
+    assert validate_password_length("a" * 6) is True
+    reg6 = RegisterRequest(email="user@example.com", password="a" * 6)
+    assert len(reg6.password) == 6
 
     # 128 characters -> accepted
     assert validate_password_length("a" * 128) is True
@@ -268,3 +269,15 @@ def test_ac_13_request_body_above_1mb_rejected():
     assert resp.status_code == 413
     data = resp.json()
     assert data["error"]["code"] == "body_too_large"
+
+
+@pytest.mark.asyncio
+async def test_ac_02_register_api_accepts_six_characters(session_factory):  # noqa: F811
+    """D-41: the API accepts a 6-character password and rejects 5."""
+    async with anon_client() as client:
+        short = await client.post("/api/auth/register", json={"email": "five@example.com", "password": "abcde"})
+        assert short.status_code == 422
+        ok = await client.post("/api/auth/register", json={"email": "six@example.com", "password": "abcdef"})
+        assert ok.status_code == 201, ok.text
+        login = await client.post("/api/auth/login", json={"email": "six@example.com", "password": "abcdef"})
+        assert login.status_code == 200

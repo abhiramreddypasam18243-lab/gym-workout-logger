@@ -1,31 +1,11 @@
 import React, { useState, useEffect, useCallback } from 'react'
 import { Activity, Search, Plus, Filter, AlertCircle, Check } from 'lucide-react'
 import { api, ApiError } from '../api/client'
+import { EQUIPMENT, MUSCLE_GROUPS, label } from '../utils/exercises'
 import type { Exercise } from '../types'
 
-const MUSCLE_GROUPS = [
-  'All',
-  'chest',
-  'back',
-  'shoulders',
-  'quadriceps',
-  'hamstrings',
-  'glutes',
-  'biceps',
-  'triceps',
-  'core',
-  'calves',
-]
-
-const EQUIPMENT_TYPES = [
-  'All',
-  'barbell',
-  'dumbbell',
-  'cable',
-  'machine',
-  'bodyweight',
-  'smith_machine',
-]
+const MUSCLE_FILTERS = ['All', ...MUSCLE_GROUPS]
+const EQUIPMENT_FILTERS = ['All', ...EQUIPMENT]
 
 export const ExercisesCatalogue: React.FC = () => {
   const [exercises, setExercises] = useState<Exercise[]>([])
@@ -149,8 +129,8 @@ export const ExercisesCatalogue: React.FC = () => {
               value={selectedMuscle}
               onChange={(e) => setSelectedMuscle(e.target.value)}
             >
-              {MUSCLE_GROUPS.map((m) => (
-                <option key={m} value={m}>{m.toUpperCase()}</option>
+              {MUSCLE_FILTERS.map((m) => (
+                <option key={m} value={m}>{label(m)}</option>
               ))}
             </select>
           </div>
@@ -164,8 +144,8 @@ export const ExercisesCatalogue: React.FC = () => {
               value={selectedEquipment}
               onChange={(e) => setSelectedEquipment(e.target.value)}
             >
-              {EQUIPMENT_TYPES.map((eq) => (
-                <option key={eq} value={eq}>{eq.replace('_', ' ').toUpperCase()}</option>
+              {EQUIPMENT_FILTERS.map((eq) => (
+                <option key={eq} value={eq}>{label(eq)}</option>
               ))}
             </select>
           </div>
@@ -217,7 +197,7 @@ export const ExercisesCatalogue: React.FC = () => {
                   )}
                 </div>
                 <div style={{ fontSize: '0.8125rem', color: 'var(--text-dim)', marginTop: '0.2rem' }}>
-                  Primary: <strong style={{ color: 'var(--text-muted)' }}>{ex.primary_muscle}</strong> • Equipment: <strong style={{ color: 'var(--text-muted)' }}>{ex.equipment}</strong>
+                  Primary: <strong style={{ color: 'var(--text-muted)' }}>{label(ex.primary_muscle)}</strong> • Equipment: <strong style={{ color: 'var(--text-muted)' }}>{label(ex.equipment)}</strong>
                 </div>
                 {ex.instructions && (
                   <p style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: '0.35rem', maxWidth: '650px' }}>
@@ -285,8 +265,8 @@ export const ExercisesCatalogue: React.FC = () => {
                 value={customMuscle}
                 onChange={(e) => setCustomMuscle(e.target.value)}
               >
-                {MUSCLE_GROUPS.filter((m) => m !== 'All').map((m) => (
-                  <option key={m} value={m}>{m.toUpperCase()}</option>
+                {MUSCLE_GROUPS.map((m) => (
+                  <option key={m} value={m}>{label(m)}</option>
                 ))}
               </select>
             </div>
@@ -299,8 +279,8 @@ export const ExercisesCatalogue: React.FC = () => {
                 value={customEquipment}
                 onChange={(e) => setCustomEquipment(e.target.value)}
               >
-                {EQUIPMENT_TYPES.filter((e) => e !== 'All').map((e) => (
-                  <option key={e} value={e}>{e.replace('_', ' ').toUpperCase()}</option>
+                {EQUIPMENT.map((e) => (
+                  <option key={e} value={e}>{label(e)}</option>
                 ))}
               </select>
             </div>

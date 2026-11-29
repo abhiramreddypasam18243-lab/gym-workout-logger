@@ -15,8 +15,8 @@ from sqlalchemy import select
 from alembic import command
 from app.config import settings
 from app.database import async_session_factory
-from app.demo_user import DEMO_EMAIL, create_demo_user
-from app.models.user import User
+from app.demo_user import DEMO_EMAIL, DEMO_TIMEZONE, create_demo_user
+from app.models.user import User, UserProfile
 from app.seed.loader import run_seed
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
@@ -45,7 +45,13 @@ async def seed_data() -> None:
         # Check if demo user exists
         user_res = await session.execute(select(User).where(User.email == DEMO_EMAIL))
         demo_user = user_res.scalar_one_or_none()
-        if not demo_user:
+        outdated = False
+        if demo_user:
+            profile = await session.scalar(select(UserProfile).where(UserProfile.user_id == demo_user.id))
+            # Demo accounts from the first generator used UTC and unrealistic loads and intake;
+            # rebuild them once (the account is synthetic, so nothing real is lost)
+            outdated = profile is None or profile.timezone != DEMO_TIMEZONE
+        if not demo_user or outdated:
             logger.info("Initializing synthetic demo user (%s)...", DEMO_EMAIL)
             await create_demo_user(session, num_sessions=50, quick_mode=True)
             logger.info("Synthetic demo user created.")

@@ -243,5 +243,376 @@
     "equipment": "bodyweight",
     "movement_pattern": "isolation",
     "instructions": "Hang from pull-up bar, raise toes toward bar without swinging, lower slowly with core tension."
+  },
+  {
+    "name": "Standing Calf Raise",
+    "primary_muscle": "calves",
+    "equipment": "machine",
+    "movement_pattern": "isolation",
+    "instructions": "Shoulders under the pads, balls of feet on the platform edge, lower heels fully, rise onto toes, pause at the top."
+  },
+  {
+    "name": "Seated Calf Raise",
+    "primary_muscle": "calves",
+    "equipment": "machine",
+    "movement_pattern": "isolation",
+    "instructions": "Knees under the pad, balls of feet on the platform, lower heels for a full stretch, press up onto toes and pause."
+  },
+  {
+    "name": "Single-Leg Dumbbell Calf Raise",
+    "primary_muscle": "calves",
+    "equipment": "dumbbell",
+    "movement_pattern": "isolation",
+    "instructions": "Hold a dumbbell on one side, stand on one foot on a step, lower the heel below the step, rise onto the toes."
+  },
+  {
+    "name": "Leg Press Calf Raise",
+    "primary_muscle": "calves",
+    "equipment": "machine",
+    "movement_pattern": "isolation",
+    "instructions": "Balls of feet on the bottom edge of the leg press platform, legs nearly straight, push through the toes and return slowly."
+  },
+  {
+    "name": "Smith Machine Calf Raise",
+    "primary_muscle": "calves",
+    "equipment": "smith_machine",
+    "movement_pattern": "isolation",
+    "instructions": "Bar across upper back, balls of feet on a raised plate, lower heels, rise onto toes keeping knees soft."
+  },
+  {
+    "name": "Plank",
+    "primary_muscle": "core",
+    "equipment": "bodyweight",
+    "movement_pattern": "core",
+    "instructions": "Forearms under shoulders, body in a straight line from head to heels, brace abs and glutes, breathe steadily."
+  },
+  {
+    "name": "Side Plank",
+    "primary_muscle": "core",
+    "equipment": "bodyweight",
+    "movement_pattern": "core",
+    "instructions": "Elbow under shoulder, feet stacked, lift hips so the body forms a straight line, hold without letting hips sag."
+  },
+  {
+    "name": "Cable Crunch",
+    "primary_muscle": "core",
+    "equipment": "cable",
+    "movement_pattern": "core",
+    "instructions": "Kneel facing a high pulley with rope by the head, crunch ribs toward hips by flexing the spine, return under control."
+  },
+  {
+    "name": "Ab Wheel Rollout",
+    "primary_muscle": "core",
+    "equipment": "bodyweight",
+    "movement_pattern": "core",
+    "instructions": "Kneel holding the wheel under shoulders, roll forward keeping a braced flat back, pull back with the abs."
+  },
+  {
+    "name": "Dead Bug",
+    "primary_muscle": "core",
+    "equipment": "bodyweight",
+    "movement_pattern": "core",
+    "instructions": "Lie on back, arms up and knees at 90 degrees, lower opposite arm and leg while pressing the lower back into the floor."
+  },
+  {
+    "name": "Pallof Press",
+    "primary_muscle": "core",
+    "equipment": "cable",
+    "movement_pattern": "core",
+    "instructions": "Stand side-on to a cable at chest height, press the handle straight out and resist the pull to rotate, return to chest."
+  },
+  {
+    "name": "Hanging Knee Raise",
+    "primary_muscle": "core",
+    "equipment": "bodyweight",
+    "movement_pattern": "core",
+    "instructions": "Hang from a bar, curl knees toward chest by tilting the pelvis, lower slowly without swinging."
+  },
+  {
+    "name": "Seated Leg Curl",
+    "primary_muscle": "hamstrings",
+    "equipment": "machine",
+    "movement_pattern": "isolation",
+    "instructions": "Thigh pad snug, pad above the heels, curl heels under the seat, squeeze, return slowly to full extension."
+  },
+  {
+    "name": "Nordic Hamstring Curl",
+    "primary_muscle": "hamstrings",
+    "equipment": "bodyweight",
+    "movement_pattern": "isolation",
+    "instructions": "Kneel with ankles anchored, keep hips extended, lower the torso forward as slowly as possible, push back up with hands."
+  },
+  {
+    "name": "Good Morning",
+    "primary_muscle": "hamstrings",
+    "equipment": "barbell",
+    "movement_pattern": "hinge",
+    "instructions": "Bar across upper back, soft knees, push hips back with a flat back until hamstrings stretch, drive hips forward to stand."
+  },
+  {
+    "name": "Single-Leg Romanian Deadlift",
+    "primary_muscle": "hamstrings",
+    "equipment": "dumbbell",
+    "movement_pattern": "hinge",
+    "instructions": "Hold a dumbbell, hinge on one leg while the other extends behind, keep hips square, return to standing."
+  },
+  {
+    "name": "Glute Bridge",
+    "primary_muscle": "glutes",
+    "equipment": "bodyweight",
+    "movement_pattern": "hinge",
+    "instructions": "Lie on back, feet flat near hips, drive through heels to lift hips until body is straight from knees to shoulders, squeeze glutes."
+  },
+  {
+    "name": "Cable Pull-Through",
+    "primary_muscle": "glutes",
+    "equipment": "cable",
+    "movement_pattern": "hinge",
+    "instructions": "Face away from a low pulley with rope between legs, hinge back, then drive hips forward to stand tall, squeezing glutes."
+  },
+  {
+    "name": "Hip Abduction Machine",
+    "primary_muscle": "glutes",
+    "equipment": "machine",
+    "movement_pattern": "isolation",
+    "instructions": "Sit with pads outside the knees, push knees apart against the pads, pause, return under control."
+  },
+  {
+    "name": "Kettlebell Swing",
+    "primary_muscle": "glutes",
+    "equipment": "kettlebell",
+    "movement_pattern": "hinge",
+    "instructions": "Hike the bell back between legs, snap hips forward to float it to chest height, let it fall back into the hinge."
+  },
+  {
+    "name": "Sumo Deadlift",
+    "primary_muscle": "glutes",
+    "equipment": "barbell",
+    "movement_pattern": "hinge",
+    "instructions": "Wide stance, toes out, grip inside the knees, chest up, push the floor apart and stand by extending hips and knees."
+  },
+  {
+    "name": "Hack Squat",
+    "primary_muscle": "quads",
+    "equipment": "machine",
+    "movement_pattern": "squat",
+    "instructions": "Back against the pad, feet shoulder-width on the platform, lower until thighs reach parallel, press up through mid-foot."
+  },
+  {
+    "name": "Smith Machine Squat",
+    "primary_muscle": "quads",
+    "equipment": "smith_machine",
+    "movement_pattern": "squat",
+    "instructions": "Bar on upper back, feet slightly forward, squat to parallel keeping the torso tall, drive up through the feet."
+  },
+  {
+    "name": "Reverse Lunge",
+    "primary_muscle": "quads",
+    "equipment": "dumbbell",
+    "movement_pattern": "lunge",
+    "instructions": "Hold dumbbells, step one foot back, lower the back knee toward the floor, push through the front foot to return."
+  },
+  {
+    "name": "Dumbbell Step-Up",
+    "primary_muscle": "quads",
+    "equipment": "dumbbell",
+    "movement_pattern": "lunge",
+    "instructions": "Hold dumbbells, place one foot on a box, drive through that foot to stand on the box, step down with control."
+  },
+  {
+    "name": "Bodyweight Squat",
+    "primary_muscle": "quads",
+    "equipment": "bodyweight",
+    "movement_pattern": "squat",
+    "instructions": "Feet shoulder-width, sit hips back and down to parallel with chest up, stand by driving through the whole foot."
+  },
+  {
+    "name": "Incline Barbell Bench Press",
+    "primary_muscle": "chest",
+    "equipment": "barbell",
+    "movement_pattern": "horizontal_push",
+    "instructions": "Bench at 30 degrees, lower the bar to the upper chest with elbows tucked slightly, press up over the shoulders."
+  },
+  {
+    "name": "Machine Chest Press",
+    "primary_muscle": "chest",
+    "equipment": "machine",
+    "movement_pattern": "horizontal_push",
+    "instructions": "Handles at mid-chest height, shoulder blades back, press forward until arms are extended, return slowly."
+  },
+  {
+    "name": "Pec Deck Fly",
+    "primary_muscle": "chest",
+    "equipment": "machine",
+    "movement_pattern": "isolation",
+    "instructions": "Sit tall with arms on the pads at chest height, bring the pads together in an arc, return until the chest stretches."
+  },
+  {
+    "name": "Dumbbell Fly",
+    "primary_muscle": "chest",
+    "equipment": "dumbbell",
+    "movement_pattern": "isolation",
+    "instructions": "Lie on a bench, arms over chest with a slight elbow bend, open wide until the chest stretches, bring dumbbells back together."
+  },
+  {
+    "name": "Chin-Up",
+    "primary_muscle": "back",
+    "equipment": "bodyweight",
+    "movement_pattern": "vertical_pull",
+    "instructions": "Underhand grip shoulder-width, pull until the chin clears the bar, lower to full arm extension."
+  },
+  {
+    "name": "T-Bar Row",
+    "primary_muscle": "back",
+    "equipment": "barbell",
+    "movement_pattern": "horizontal_pull",
+    "instructions": "Straddle the bar, hinge with a flat back, row the handle to the lower chest, lower under control."
+  },
+  {
+    "name": "Chest-Supported Dumbbell Row",
+    "primary_muscle": "back",
+    "equipment": "dumbbell",
+    "movement_pattern": "horizontal_pull",
+    "instructions": "Lie face down on an incline bench, row dumbbells toward the hips squeezing shoulder blades, lower fully."
+  },
+  {
+    "name": "Straight-Arm Pulldown",
+    "primary_muscle": "back",
+    "equipment": "cable",
+    "movement_pattern": "isolation",
+    "instructions": "Face a high pulley, arms straight, sweep the bar down to the thighs using the lats, return slowly overhead."
+  },
+  {
+    "name": "Inverted Row",
+    "primary_muscle": "back",
+    "equipment": "bodyweight",
+    "movement_pattern": "horizontal_pull",
+    "instructions": "Hang under a bar set at hip height, body straight, pull the chest to the bar, lower with control."
+  },
+  {
+    "name": "Barbell Shrug",
+    "primary_muscle": "back",
+    "equipment": "barbell",
+    "movement_pattern": "isolation",
+    "instructions": "Hold the bar at the thighs, lift shoulders straight up toward the ears, pause, lower without rolling the shoulders."
+  },
+  {
+    "name": "Arnold Press",
+    "primary_muscle": "shoulders",
+    "equipment": "dumbbell",
+    "movement_pattern": "vertical_push",
+    "instructions": "Start with palms facing you at shoulder height, rotate palms forward as you press overhead, reverse on the way down."
+  },
+  {
+    "name": "Dumbbell Rear Delt Fly",
+    "primary_muscle": "shoulders",
+    "equipment": "dumbbell",
+    "movement_pattern": "isolation",
+    "instructions": "Hinge forward with a flat back, raise dumbbells out to the sides with soft elbows, squeeze the rear shoulders."
+  },
+  {
+    "name": "Machine Shoulder Press",
+    "primary_muscle": "shoulders",
+    "equipment": "machine",
+    "movement_pattern": "vertical_push",
+    "instructions": "Handles at shoulder height, back against the pad, press up until arms are extended, lower to shoulder level."
+  },
+  {
+    "name": "Band Pull-Apart",
+    "primary_muscle": "shoulders",
+    "equipment": "band",
+    "movement_pattern": "isolation",
+    "instructions": "Hold a band at shoulder height with straight arms, pull it apart until it touches the chest, return slowly."
+  },
+  {
+    "name": "Dumbbell Front Raise",
+    "primary_muscle": "shoulders",
+    "equipment": "dumbbell",
+    "movement_pattern": "isolation",
+    "instructions": "Dumbbells at the thighs, raise one or both straight in front to shoulder height, lower slowly."
+  },
+  {
+    "name": "Preacher Curl",
+    "primary_muscle": "biceps",
+    "equipment": "barbell",
+    "movement_pattern": "isolation",
+    "instructions": "Upper arms flat on the preacher pad, curl the EZ-bar up without lifting elbows, lower to almost straight."
+  },
+  {
+    "name": "Cable Curl",
+    "primary_muscle": "biceps",
+    "equipment": "cable",
+    "movement_pattern": "isolation",
+    "instructions": "Face a low pulley, elbows at the sides, curl the bar to the shoulders, lower against the cable's tension."
+  },
+  {
+    "name": "Concentration Curl",
+    "primary_muscle": "biceps",
+    "equipment": "dumbbell",
+    "movement_pattern": "isolation",
+    "instructions": "Seated, elbow braced on the inner thigh, curl the dumbbell to the shoulder, lower to full extension."
+  },
+  {
+    "name": "Band Bicep Curl",
+    "primary_muscle": "biceps",
+    "equipment": "band",
+    "movement_pattern": "isolation",
+    "instructions": "Stand on the band, elbows at the sides, curl the handles to the shoulders, lower slowly."
+  },
+  {
+    "name": "Overhead Dumbbell Tricep Extension",
+    "primary_muscle": "triceps",
+    "equipment": "dumbbell",
+    "movement_pattern": "isolation",
+    "instructions": "Hold one dumbbell overhead with both hands, lower it behind the head by bending the elbows, extend back up."
+  },
+  {
+    "name": "Bench Dip",
+    "primary_muscle": "triceps",
+    "equipment": "bodyweight",
+    "movement_pattern": "isolation",
+    "instructions": "Hands on a bench behind you, legs out front, bend elbows to lower the hips, press back up to straight arms."
+  },
+  {
+    "name": "Cable Overhead Tricep Extension",
+    "primary_muscle": "triceps",
+    "equipment": "cable",
+    "movement_pattern": "isolation",
+    "instructions": "Face away from the pulley holding the rope behind the head, extend the arms forward and up, return slowly."
+  },
+  {
+    "name": "Diamond Push-Up",
+    "primary_muscle": "triceps",
+    "equipment": "bodyweight",
+    "movement_pattern": "horizontal_push",
+    "instructions": "Hands together under the chest forming a diamond, lower the chest to the hands with elbows close, press up."
+  },
+  {
+    "name": "Dumbbell Wrist Curl",
+    "primary_muscle": "forearms",
+    "equipment": "dumbbell",
+    "movement_pattern": "isolation",
+    "instructions": "Forearms on the thighs palms up, let the dumbbells roll to the fingers, curl the wrists up, lower slowly."
+  },
+  {
+    "name": "Reverse Barbell Curl",
+    "primary_muscle": "forearms",
+    "equipment": "barbell",
+    "movement_pattern": "isolation",
+    "instructions": "Overhand grip shoulder-width, elbows at the sides, curl the bar to the shoulders, lower under control."
+  },
+  {
+    "name": "Farmer's Carry",
+    "primary_muscle": "forearms",
+    "equipment": "dumbbell",
+    "movement_pattern": "carry",
+    "instructions": "Hold heavy dumbbells at the sides, stand tall with shoulders back, walk with short steady steps for distance or time."
+  },
+  {
+    "name": "Dead Hang",
+    "primary_muscle": "forearms",
+    "equipment": "bodyweight",
+    "movement_pattern": "isolation",
+    "instructions": "Hang from a pull-up bar with a full grip and relaxed shoulders, hold for time without swinging."
   }
 ]

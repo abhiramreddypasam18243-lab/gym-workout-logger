@@ -6,6 +6,7 @@ import uuid
 from pydantic import Field, field_validator
 
 from app.schemas.base import StrictSchema
+from app.services.security import PASSWORD_MAX_LENGTH, PASSWORD_MIN_LENGTH
 
 EMAIL_REGEX = re.compile(r"^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$")
 
@@ -14,7 +15,7 @@ class RegisterRequest(StrictSchema):
     """Account registration payload (AC-01, AC-02, AC-09)."""
 
     email: str = Field(min_length=3, max_length=255)
-    password: str = Field(min_length=12, max_length=128)
+    password: str = Field(min_length=PASSWORD_MIN_LENGTH, max_length=PASSWORD_MAX_LENGTH)
     display_name: str = Field(default="", max_length=100)
 
     @field_validator("email")

@@ -1,10 +1,11 @@
 import React, { useEffect, useId, useState } from 'react'
 import { BarChart3, Pencil, Check, X } from 'lucide-react'
 import { api, ApiError } from '../api/client'
+import { MUSCLE_GROUPS } from '../utils/exercises'
 
 // Working sets per muscle this week against the user's own targets (D-34)
 
-const COMMON_MUSCLES = ['chest', 'back', 'shoulders', 'quads', 'hamstrings', 'glutes', 'biceps', 'triceps', 'core']
+const COMMON_MUSCLES = MUSCLE_GROUPS
 
 export const WeeklyVolumeCard: React.FC = () => {
   const formId = useId()

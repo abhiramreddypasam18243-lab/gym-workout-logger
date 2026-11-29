@@ -40,9 +40,14 @@ def verify_password(plain_password: str, hashed_password: str) -> bool:
         return False
 
 
+# Password length limits (spec SEC1, AC-02; minimum lowered from 12 to 6 by D-41)
+PASSWORD_MIN_LENGTH = 6
+PASSWORD_MAX_LENGTH = 128
+
+
 def validate_password_length(password: str) -> bool:
-    """Validate password length: minimum 12, maximum 128 characters (spec SEC1, AC-02)."""
-    return 12 <= len(password) <= 128
+    """Validate password length: 6 to 128 characters (spec SEC1, AC-02)."""
+    return PASSWORD_MIN_LENGTH <= len(password) <= PASSWORD_MAX_LENGTH
 
 
 def generate_session_token() -> str:

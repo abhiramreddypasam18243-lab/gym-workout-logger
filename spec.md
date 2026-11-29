@@ -318,7 +318,7 @@ Every screen has **loading, empty and error states**. Forms show field-level err
 
 | ID | Requirement |
 | --- | --- |
-| **SEC1 Passwords** | Hashed with **Argon2id**; minimum 12 and maximum 128 characters; plaintext never stored, logged or returned. |
+| **SEC1 Passwords** | Hashed with **Argon2id**; minimum 6 and maximum 128 characters (lowered from 12 by D-41); plaintext never stored, logged or returned. |
 | **SEC2 Sessions** | Server-side, revocable sessions in an `HttpOnly`, `SameSite=Lax` cookie that is `Secure` whenever served over TLS; logout and account deletion revoke them. |
 | **SEC3 CSRF** | Every non-GET request must carry a CSRF token (double-submit) or fail with `csrf_failed`. |
 | **SEC4 Authorisation** | Ownership is enforced in every service and repository call, never only in the UI. Foreign resources return 404. |
@@ -377,7 +377,7 @@ Dates and clocks in tests are injected, so results are deterministic.
 
 ### Accounts and security
 - [ ] **AC-01** (SEC1) Registering stores an Argon2id hash (the stored value starts with `$argon2id$`), never returns or logs the password, and returns 409 `email_taken` for a duplicate email, compared case-insensitively (`A@x.com` and `a@x.com` conflict).
-- [ ] **AC-02** (SEC1) A password of 11 characters is rejected with 422; 12 and 128 characters are accepted; 129 is rejected.
+- [ ] **AC-02** (SEC1, D-41) A password of 5 characters is rejected with 422; 6 and 128 characters are accepted; 129 is rejected.
 - [ ] **AC-03** (SEC2, SEC5) Login sets an `HttpOnly`, `SameSite=Lax` cookie (and `Secure` over TLS); a wrong email and a wrong password return the same status and body (`invalid_credentials`).
 - [ ] **AC-04** (SEC6) The 6th failed login within 15 minutes for one account returns 429 with `Retry-After`; after the window passes (injected clock) a correct login succeeds.
 - [ ] **AC-05** (SEC2) After logout, the old session cookie returns 401 on every endpoint.
@@ -431,6 +431,8 @@ Dates and clocks in tests are injected, so results are deterministic.
 - [ ] **AC-124** (D-33) A day with 100 kg × 5 and 90 kg × 12 reports best e1RM 126.0 from 90 × 12 and top set 100.0 × 5.
 - [ ] **AC-125** (D-34) With targets quads 3, chest 10, back 12 and this week's sets 3 quads (plus a warm-up) and 2 chest, the weekly volume shows quads 3/3 met, chest 2/10, back 0/12; last week's and other users' sets are not counted; targets of 0 or 41 or a blank muscle return 422; targets appear in the export.
 - [ ] **AC-126** (S9, D-35, D-36) Recipes seeded into a database that already holds the foods link every named ingredient to its food (migration 007 repairs earlier rows); Rolled Oats carry `gluten` and a gluten allergy plan has no oat recipe; every seed recipe's diet tags agree with its ingredients; vegan, vegetarian and pescatarian users each get an `ok` plan of recipes meeting their diet; with Indian avoided no Indian meal is planned, and with every cuisine avoided the plan is still made with `cuisine_preference_unmet`; removal counts never exceed the recipe count; no recipe appears twice on one day; reloading a plan returns the same warnings and ingredient names (none shown as "Ingredient"); unknown or repeated meal slots return 422 and slots come back in day order; a manual edit or accepted substitution that breaks a diet tag or exclusion returns 422 `violates_hard_constraint` naming the rule; missing targets return 422 with code `targets_required`.
+- [ ] **AC-127** (D-39) Exercise muscle groups, equipment and movement patterns use one canonical list shared by the seed, the API and the screens; aliases such as "quadriceps" or "abs" are saved and filtered as "quads" and "core", unknown names return 422, and saved aliases are rewritten by migration 009; weekly set targets use the same names; every catalogue exercise is reachable through the API's pages and the screens load all of them; the catalogue covers all 11 muscle groups, including calves and forearms.
+- [ ] **AC-128** (D-40) The request bodies the screens send use only fields the API accepts (checked against the frontend's request types), so saving a workout and creating a routine from the app succeed; a routine or workout that names another user's custom exercise or routine, or an unknown exercise, returns 404; a workout in progress survives switching tabs and reloading the page (kept per user in the browser until saved or discarded), its clock starts with the first exercise, and starting a routine pre-creates each of its target sets.
 
 ### Catalogue and nutrient maths
 - [ ] **AC-45** (FR-09) 150 g of a food with 20 g protein per 100 g gives exactly 30 g protein.
@@ -439,7 +441,7 @@ Dates and clocks in tests are injected, so results are deterministic.
 - [ ] **AC-48** (NFR) The database rejects a negative nutrient, a non-positive serving, and an invalid date range with its own `CHECK` constraints.
 - [ ] **AC-49** (DL1) Seed validation fails if any food lacks `data_source`, serving basis, state or `verified_at`; foods flagged `approximate` are labelled as such in API responses.
 - [ ] **AC-50** (DL1) For every seed food not flagged as an exception, `|kcal − (4 × protein + 4 × carbohydrate + 9 × fat)|` is at most the larger of 20 kcal and 15% of the food's kcal.
-- [ ] **AC-51** (FR-18) The seed command is idempotent (running it twice changes no counts) and loads 30 to 50 exercises, 40 to 60 foods and 15 to 40 recipes covering at least 4 cuisines, each recipe with at least 2 ingredients, valid servings and non-negative times.
+- [ ] **AC-51** (FR-18) The seed command is idempotent (running it twice changes no counts) and loads 30 to 100 exercises (widened from 30 to 50 by D-39), 40 to 60 foods and 15 to 40 recipes covering at least 4 cuisines, each recipe with at least 2 ingredients, valid servings and non-negative times.
 - [ ] **AC-52** (S9) Every seed food has an allergen status; a recipe's allergens are the union of its ingredients' allergens; a recipe with a text-only ingredient reports its allergen data as incomplete.
 - [ ] **AC-53** (FR-06) Catalogue search filters by cuisine, diet tag and maximum time, with pagination.
 - [ ] **AC-54** (5.3) After a food's nutrient value is corrected in the catalogue, existing plan and log snapshots keep the old values, and new entries use the new ones.
@@ -530,9 +532,9 @@ Dates and clocks in tests are injected, so results are deterministic.
 | Blueprint | Covered by |
 | --- | --- |
 | FR-01 Accounts and profile | AC-01 to AC-09, AC-15 to AC-17 |
-| FR-02 Exercise catalogue | AC-29, AC-30 |
-| FR-03 Workout logging | AC-31 to AC-34, AC-36 to AC-38 |
-| FR-04 Routines | AC-35 |
+| FR-02 Exercise catalogue | AC-29, AC-30, AC-127 |
+| FR-03 Workout logging | AC-31 to AC-34, AC-36 to AC-38, AC-128 |
+| FR-04 Routines | AC-35, AC-128 |
 | FR-05 Strength metrics | AC-39 to AC-44 |
 | FR-06 Nutrition profile | AC-53, AC-57 to AC-61 |
 | FR-07 Nutrition targets | AC-18 to AC-23 |

@@ -539,13 +539,13 @@ export const Dashboard: React.FC<{
               Planned vs Logged Intake (Last 7 Days)
             </h2>
             <p style={{ fontSize: '0.75rem', color: 'var(--text-dim)', marginTop: '0.125rem' }}>
-              Target range is ±10% of planned energy. Strictly neutral status terminology (AC-83).
+              Target range is ±10% of planned energy.
             </p>
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
             <span style={{ fontSize: '0.75rem', padding: '0.2rem 0.5rem', borderRadius: '2px', background: 'var(--border-subtle)', color: 'var(--text-muted)' }}>
-              Excludes unlogged days (AC-84)
+              Excludes unlogged days
             </span>
           </div>
         </div>
@@ -559,7 +559,7 @@ export const Dashboard: React.FC<{
                   <th style={{ padding: '0.625rem 0.5rem' }}>Date</th>
                   <th style={{ padding: '0.625rem 0.5rem' }}>Energy (Logged / Planned)</th>
                   <th style={{ padding: '0.625rem 0.5rem' }}>Protein (Logged / Planned)</th>
-                  <th style={{ padding: '0.625rem 0.5rem' }}>Neutral Status Label</th>
+                  <th style={{ padding: '0.625rem 0.5rem' }}>Status</th>
                 </tr>
               </thead>
               <tbody>
@@ -666,17 +666,11 @@ export const Dashboard: React.FC<{
           <div>
             <h2 style={{ fontSize: '1.125rem', fontWeight: 700, color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
               <Sparkles size={18} style={{ color: 'var(--accent-primary)' }} />
-              Observational Insights Engine
+              Insights
             </h2>
             <p style={{ fontSize: '0.75rem', color: 'var(--text-dim)', marginTop: '0.125rem' }}>
-              Automated pattern detection with strictly non-causal language and mandatory limitations notes (AC-87).
+              Patterns spotted in your training logs. They describe what happened, not why.
             </p>
-          </div>
-
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <span style={{ fontSize: '0.6875rem', padding: '0.2rem 0.5rem', borderRadius: '2px', background: 'color-mix(in srgb, var(--accent-primary) 10%, transparent)', color: 'var(--accent-primary)', border: '1px solid color-mix(in srgb, var(--accent-primary) 20%, transparent)' }}>
-              Rule S1 & AC-87 Compliant
-            </span>
           </div>
         </div>
 
@@ -746,7 +740,7 @@ export const Dashboard: React.FC<{
           <div>
             <h2 style={{ fontSize: '1.125rem', fontWeight: 700, color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
               <Calendar size={18} style={{ color: 'var(--accent-primary)' }} />
-              Recent Intake Logs (AC-82)
+              Recent Intake Logs
             </h2>
             <p style={{ fontSize: '0.75rem', color: 'var(--text-dim)', marginTop: '0.125rem' }}>
               Logged foods and recipes with captured historical nutrient snapshots.
@@ -867,7 +861,7 @@ export const Dashboard: React.FC<{
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.25rem' }}>
               <h2 id={`${formId}-title`} style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                 <PlusCircle size={20} style={{ color: 'var(--accent-primary)' }} />
-                Log Meal Intake (AC-82)
+                Log Meal Intake
               </h2>
               <button
                 type="button"
@@ -1014,7 +1008,7 @@ export const Dashboard: React.FC<{
                     htmlFor={`${formId}-unit`}
                     style={{ display: 'block', fontSize: '0.8125rem', fontWeight: 600, color: 'var(--text-muted)', marginBottom: '0.375rem' }}
                   >
-                    Unit (AC-82)
+                    Unit
                   </label>
                   <select
                     id={`${formId}-unit`}

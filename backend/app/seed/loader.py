@@ -10,6 +10,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.domain.allergens import EU_ALLERGENS
+from app.domain.exercises import normalize_equipment, normalize_movement_pattern, normalize_muscle
 from app.domain.nutrients import check_atwater_consistency
 from app.models.nutrition import (
     Food,
@@ -150,9 +151,10 @@ async def seed_exercises(session: AsyncSession) -> int:
 
         exercise = Exercise(
             name=name_clean,
-            primary_muscle=ex["primary_muscle"],
-            equipment=ex["equipment"],
-            movement_pattern=ex.get("movement_pattern", ""),
+            # Canonical names only (D-39); a typo in the seed file fails loudly
+            primary_muscle=normalize_muscle(ex["primary_muscle"]),
+            equipment=normalize_equipment(ex["equipment"]),
+            movement_pattern=normalize_movement_pattern(ex.get("movement_pattern", "")),
             instructions=ex.get("instructions"),
             is_custom=False,
             owner_user_id=None,

@@ -21,6 +21,7 @@ import {
   Copy,
 } from 'lucide-react'
 import { api, ApiError } from '../api/client'
+import { label } from '../utils/exercises'
 import { useAuth } from '../context/AuthContext'
 
 interface FilterRemoved {
@@ -251,7 +252,7 @@ export const MealPlanView: React.FC = () => {
       await loadPlans()
     } catch (err: any) {
       if (err instanceof ApiError && err.code === 'violates_hard_constraint') {
-        setSubError('Cannot substitute: this recipe breaks your allergy, diet or exclusion rules (Rule S9, AC-75).')
+        setSubError('Cannot substitute: this recipe breaks your allergy, diet or exclusion rules.')
       } else {
         setSubError(err.message || 'Failed to accept substitution.')
       }
@@ -270,7 +271,7 @@ export const MealPlanView: React.FC = () => {
   const handleSaveServings = async () => {
     if (!currentPlan || !activeMealForServings) return
     if (editServingsValue < 0.5 || editServingsValue > 10.0) {
-      setServingsError('Servings must be between 0.5 and 10.0 (AC-76).')
+      setServingsError('Servings must be between 0.5 and 10.0.')
       return
     }
 
@@ -336,7 +337,7 @@ export const MealPlanView: React.FC = () => {
           <ShieldAlert size={44} style={{ color: 'var(--accent-amber)', margin: '0 auto 1rem' }} />
           <h2>Nutrition Features Paused</h2>
           <p style={{ marginTop: '0.5rem' }}>
-            In accordance with Rule S7, meal plan generation and nutrition displays are currently switched off.
+            You paused nutrition features in Settings, so meal plans and nutrition numbers are hidden.
           </p>
         </div>
       </div>
@@ -348,7 +349,7 @@ export const MealPlanView: React.FC = () => {
       <div style={{ maxWidth: '800px', margin: '2rem auto', padding: '1rem' }}>
         <div className="card" style={{ borderLeft: '4px solid var(--accent-primary)', textAlign: 'center', padding: '2.5rem' }}>
           <AlertTriangle size={44} style={{ color: 'var(--accent-primary)', margin: '0 auto 1rem' }} />
-          <h2>Age Confirmation Required (Rule S2)</h2>
+          <h2>Age Confirmation Required</h2>
           <p style={{ marginTop: '0.5rem' }}>
             Please confirm your adult age status in the Nutrition Targets section to access meal plan generation.
           </p>
@@ -403,7 +404,7 @@ export const MealPlanView: React.FC = () => {
               type="button"
               className="btn btn-secondary"
               onClick={handleOpenGroceryList}
-              title="View Unit-Aware Grocery List (AC-77 to AC-81)"
+              title="View Unit-Aware Grocery List"
             >
               <ShoppingCart size={16} />
               <span>Grocery List</span>
@@ -546,7 +547,7 @@ export const MealPlanView: React.FC = () => {
                       fontWeight: 600,
                     }}
                   >
-                    Edited (AC-74)
+                    Edited
                   </span>
                 )}
               </h2>
@@ -599,7 +600,7 @@ export const MealPlanView: React.FC = () => {
             >
               <h3 style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.75rem' }}>
                 <Sparkles size={16} style={{ color: 'var(--accent-primary)' }} />
-                Deterministic Scoring & Heuristics (Rule S4, AC-72)
+                How this plan was chosen
               </h3>
               <p style={{ fontSize: '0.875rem', color: 'var(--text-secondary)', marginBottom: '1rem' }}>
                 {currentPlan.explanation.statement}
@@ -706,7 +707,7 @@ export const MealPlanView: React.FC = () => {
                                 fontWeight: 500,
                               }}
                             >
-                              Target Deviation (AC-67)
+                              Target Deviation
                             </span>
                           )}
                         </h3>
@@ -850,7 +851,7 @@ export const MealPlanView: React.FC = () => {
                                     textTransform: 'capitalize',
                                   }}
                                 >
-                                  {meal.cuisine_code}
+                                  {label(meal.cuisine_code)}
                                 </span>
                               )}
                               {meal.cost_minor != null && (
@@ -905,7 +906,7 @@ export const MealPlanView: React.FC = () => {
                                 className="btn btn-xs btn-ghost"
                                 onClick={() => handleOpenSubstitute(meal)}
                                 style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.25rem' }}
-                                title="Substitute with recipe matching slot target (AC-73)"
+                                title="Substitute with recipe matching slot target"
                               >
                                 <RefreshCw size={12} />
                                 <span>Substitute</span>
@@ -916,7 +917,7 @@ export const MealPlanView: React.FC = () => {
                                 className="btn btn-xs btn-ghost"
                                 onClick={() => handleOpenEditServings(meal)}
                                 style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.25rem' }}
-                                title="Adjust meal servings (AC-76)"
+                                title="Adjust meal servings"
                               >
                                 <Sliders size={12} />
                                 <span>{meal.servings}x Servings</span>
@@ -944,7 +945,7 @@ export const MealPlanView: React.FC = () => {
               lineHeight: 1.4,
             }}
           >
-            <strong>Informational Disclaimer (Rule S1):</strong> {currentPlan.disclaimer}
+            <strong>Note:</strong> {currentPlan.disclaimer}
           </div>
         </div>
       )}
@@ -1028,7 +1029,7 @@ export const MealPlanView: React.FC = () => {
                         <div>
                           <h4 style={{ fontSize: '1rem', marginBottom: '0.25rem' }}>{s.recipe_name}</h4>
                           <div style={{ display: 'flex', gap: '0.5rem', fontSize: '0.75rem', color: 'var(--text-secondary)' }}>
-                            <span style={{ textTransform: 'capitalize' }}>{s.cuisine_code}</span>
+                            <span style={{ textTransform: 'capitalize' }}>{label(s.cuisine_code)}</span>
                             <span>•</span>
                             <span>{s.total_minutes} mins</span>
                             <span>•</span>
@@ -1146,7 +1147,7 @@ export const MealPlanView: React.FC = () => {
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
               <h2 style={{ fontSize: '1.25rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                 <Sliders size={18} style={{ color: 'var(--accent-primary)' }} />
-                Adjust Servings (AC-76)
+                Adjust Servings
               </h2>
               <button
                 type="button"
@@ -1282,7 +1283,7 @@ export const MealPlanView: React.FC = () => {
                   Unit-Aware Grocery List
                 </h2>
                 <p style={{ fontSize: '0.875rem', color: 'var(--text-secondary)', marginTop: '0.25rem' }}>
-                  Scaled ingredient quantities aggregated by unit family and categorized (AC-77 to AC-81)
+                  Scaled ingredient quantities aggregated by unit family and categorized
                 </p>
               </div>
               <button

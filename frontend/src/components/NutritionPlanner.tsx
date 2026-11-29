@@ -198,7 +198,7 @@ export const NutritionPlanner: React.FC = () => {
           <Heart size={44} style={{ color: 'var(--accent-amber)', margin: '0 auto 1rem' }} />
           <h2>Nutrition Features Are Currently Paused</h2>
           <p style={{ marginTop: '0.5rem', maxWidth: '480px', marginInline: 'auto' }}>
-            In accordance with Rule S7, nutrition planning and energy displays are currently switched off. All your training and workout features remain fully functional.
+            You paused nutrition features in Settings, so nutrition planning and calorie numbers are hidden. All your training and workout features remain fully functional.
           </p>
           <button
             type="button"
@@ -223,7 +223,7 @@ export const NutritionPlanner: React.FC = () => {
       <div style={{ maxWidth: '800px', margin: '2rem auto', padding: '1rem' }}>
         <div className="card" style={{ borderLeft: '4px solid var(--accent-primary)', textAlign: 'center', padding: '2.5rem' }}>
           <Shield size={44} style={{ color: 'var(--accent-primary)', margin: '0 auto 1rem' }} />
-          <h2>Age Confirmation Required (Rule S2)</h2>
+          <h2>Age Confirmation Required</h2>
           <p style={{ marginTop: '0.5rem', maxWidth: '520px', marginInline: 'auto' }}>
             Nutrition targets, calorie estimates, and diet plan generation require confirming that you are 18 years or older. Workout logging remains available regardless.
           </p>
@@ -281,7 +281,7 @@ export const NutritionPlanner: React.FC = () => {
             onClick={() => setActiveTab('estimate')}
           >
             <Calculator size={14} />
-            <span>Estimate (S4)</span>
+            <span>Estimate</span>
           </button>
           <button
             type="button"
@@ -325,7 +325,7 @@ export const NutritionPlanner: React.FC = () => {
           <div className="card" style={{ borderLeft: '4px solid var(--accent-primary)' }}>
             <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1rem', marginBottom: '1rem' }}>
               <div>
-                <h2 style={{ fontSize: '1.15rem', color: 'var(--text-main)' }}>Current Active Target (AC-23)</h2>
+                <h2 style={{ fontSize: '1.15rem', color: 'var(--text-main)' }}>Current Active Target</h2>
                 <span style={{ fontSize: '0.75rem', color: 'var(--text-dim)' }}>
                   Effective from {activeGoal?.effective_from || 'today'}
                 </span>
@@ -474,7 +474,7 @@ export const NutritionPlanner: React.FC = () => {
         <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
           <div className="card">
             <h2 style={{ fontSize: '1.15rem', marginBottom: '0.5rem', color: 'var(--text-main)' }}>
-              Mifflin–St Jeor Energy Estimator (Rule S4)
+              Mifflin–St Jeor Energy Estimator
             </h2>
             <p style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', marginBottom: '1.25rem' }}>
               Calculates BMR, TDEE, and recommended macro targets based on the validated Mifflin–St Jeor formula and standard athletic assumptions.
@@ -536,7 +536,7 @@ export const NutritionPlanner: React.FC = () => {
                   >
                     <option value="male">Male (s = +5)</option>
                     <option value="female">Female (s = −161)</option>
-                    <option value="unspecified">Unspecified Midpoint (s = −78, AC-20)</option>
+                    <option value="unspecified">Prefer not to say (uses the midpoint)</option>
                   </select>
                 </div>
 
@@ -556,7 +556,7 @@ export const NutritionPlanner: React.FC = () => {
                 </div>
 
                 <div className="form-group">
-                  <label className="form-label" htmlFor="est-goal">Goal Adjustment (Rule S6: No Deficits)</label>
+                  <label className="form-label" htmlFor="est-goal">Goal</label>
                   <select
                     id="est-goal"
                     className="form-select"
@@ -590,7 +590,7 @@ export const NutritionPlanner: React.FC = () => {
                 <div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--accent-amber)', marginBottom: '0.5rem' }}>
                     <AlertCircle size={20} />
-                    <h2 style={{ fontSize: '1.15rem' }}>Safety Notice: Energy Below Floor (Rule S5, AC-21)</h2>
+                    <h2 style={{ fontSize: '1.15rem' }}>Safety Notice: Energy Below Floor</h2>
                   </div>
                   <p style={{ fontSize: '0.875rem', color: 'var(--text-muted)' }}>
                     {estimateResult.warning}
@@ -666,7 +666,7 @@ export const NutritionPlanner: React.FC = () => {
           {/* Allergens Hard Filters (S9, AC-57) */}
           <div className="card">
             <h2 style={{ fontSize: '1.15rem', color: 'var(--text-main)', marginBottom: '0.35rem' }}>
-              Allergens (Hard Safety Filters — Rule S9)
+              Allergens (always excluded)
             </h2>
             <p style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', marginBottom: '1rem' }}>
               Ingredients carrying selected allergens will be strictly excluded from all generated plans and substitutions.
@@ -713,7 +713,7 @@ export const NutritionPlanner: React.FC = () => {
           {/* Diet Tags (AC-59) */}
           <div className="card">
             <h2 style={{ fontSize: '1.15rem', color: 'var(--text-main)', marginBottom: '0.35rem' }}>
-              Dietary Restrictions (AC-59)
+              Dietary Restrictions
             </h2>
             <p style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', marginBottom: '1rem' }}>
               Only recipes meeting every selected diet will be considered. Eggs count as non-vegetarian.
@@ -747,7 +747,7 @@ export const NutritionPlanner: React.FC = () => {
           {/* Excluded Ingredients (AC-59) */}
           <div className="card">
             <h2 style={{ fontSize: '1.15rem', color: 'var(--text-main)', marginBottom: '0.35rem' }}>
-              Excluded Ingredients (AC-59)
+              Excluded Ingredients
             </h2>
             <p style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', marginBottom: '1rem' }}>
               Any recipe containing these ingredients will never appear in your plans.
@@ -808,7 +808,7 @@ export const NutritionPlanner: React.FC = () => {
           {/* Cuisines (AC-61) */}
           <div className="card">
             <h2 style={{ fontSize: '1.15rem', color: 'var(--text-main)', marginBottom: '0.35rem' }}>
-              Cuisine Preferences (AC-61)
+              Cuisine Preferences
             </h2>
             <p style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', marginBottom: '1rem' }}>
               Preferred cuisines are prioritized during plan generation.

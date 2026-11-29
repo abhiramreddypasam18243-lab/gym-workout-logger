@@ -57,6 +57,8 @@ const AppContent: React.FC = () => {
     setActiveTab('logger')
   }
 
+  const handleRoutineLoaded = () => setPrefilledRoutine(null)
+
   const handleWorkoutSaved = () => {
     setPrefilledRoutine(null)
     setActiveTab('history')
@@ -80,6 +82,7 @@ const AppContent: React.FC = () => {
         {activeTab === 'logger' && (
           <WorkoutLogger
             prefilledRoutine={prefilledRoutine}
+            onRoutineLoaded={handleRoutineLoaded}
             onWorkoutSaved={handleWorkoutSaved}
           />
         )}

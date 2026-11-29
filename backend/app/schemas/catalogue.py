@@ -5,8 +5,9 @@ from datetime import date
 from decimal import Decimal
 from typing import Literal, Self
 
-from pydantic import Field, computed_field, model_validator
+from pydantic import Field, computed_field, field_validator, model_validator
 
+from app.domain.exercises import normalize_equipment, normalize_movement_pattern, normalize_muscle
 from app.schemas.base import StrictSchema
 
 
@@ -16,6 +17,28 @@ class ExerciseCreateRequest(StrictSchema):
     equipment: str = Field(..., min_length=1, max_length=50)
     movement_pattern: str = Field(default="", max_length=50)
     instructions: str | None = Field(default=None, max_length=1000)
+
+    # One spelling per muscle and equipment (D-39), so filters, weekly set targets and the
+    # overload hint's lower-body check all match custom exercises too
+    @field_validator("primary_muscle")
+    @classmethod
+    def _muscle(cls, v: str) -> str:
+        return normalize_muscle(v)
+
+    @field_validator("equipment")
+    @classmethod
+    def _equipment(cls, v: str) -> str:
+        return normalize_equipment(v)
+
+    @field_validator("movement_pattern")
+    @classmethod
+    def _pattern(cls, v: str) -> str:
+        # Descriptive only (no filter or calculation uses it), so a custom label is kept;
+        # catalogue spellings are normalised
+        try:
+            return normalize_movement_pattern(v)
+        except ValueError:
+            return v.strip().lower()
 
 
 class ExerciseResponse(StrictSchema):
