@@ -42,6 +42,14 @@ $state = if (Test-Path $stateFile) { Get-Content $stateFile -Raw | ConvertFrom-J
 if (-not $Name -and $state) { $Name = $state.name }
 if (-not $Plan -and $state) { $Plan = $state.plan }
 if (-not $PgServer -and $state) { $PgServer = $state.pgServer }
+if ((-not $Name -or -not $PgServer) -and (az group exists --name $Group) -eq "true") {
+  # No saved state (fresh clone): reuse the app and server already in the group instead of
+  # creating new ones.
+  $apps = @(az webapp list --resource-group $Group --query "[?starts_with(name, 'titan-gym-')].name" -o tsv)
+  if (-not $Name -and $apps.Count -eq 1) { $Name = $apps[0] }
+  $servers = @(az postgres flexible-server list --resource-group $Group --query "[].name" -o tsv)
+  if (-not $PgServer -and $servers.Count -eq 1) { $PgServer = $servers[0] }
+}
 if (-not $Name) {
   $suffix = -join ((97..122) | Get-Random -Count 5 | ForEach-Object { [char]$_ })
   $Name = "titan-gym-$suffix"
