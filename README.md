@@ -15,9 +15,9 @@ A production-grade, full-stack athletic performance cockpit combining workout lo
 
 ## ⚡ User Interface
 
-The interface uses a bold, sporty design system (`frontend/src/index.css`):
+The interface uses the Liquid Sunset design system (`frontend/src/index.css`):
 
-- **Bold & Sporty Design System**: Black background, one strong accent colour (Blaze Orange by default; Race Red, Volt and Ice in the navbar picker), Barlow Condensed capitals for headings and numbers, flat panels with square edges, and no glow effects. Every colour comes from CSS variables, so changing the accent restyles the whole app.
+- **Liquid Sunset Design System**: Warm peach background with soft coral, amber, pink and violet glows, frosted-glass panels, deep-brown ink text, pill-shaped buttons and the Outfit typeface. Primary actions use the ink colour (Sunset Ink by default; Grape, Deep Teal and Berry in the navbar picker). Every colour comes from CSS variables, and text colours are chosen for at least 4.5:1 contrast on the glass panels.
 - **Interactive Recovery Rest Timer HUD**: Floating interactive widget with a circular SVG countdown ring, quick presets (**30s, 60s, 90s, 2m, 3m**), `-15s` / `+15s` micro-adjusters, and automatic triggers on set completion.
 - **Zero-Latency Web Audio API Synthesis**: Pure browser-native sound generation without external asset requests. Synthesizes harmonic dual-tone set completion chimes, rest expiration fanfare, and tactile feedback with persistent mute/unmute control.
 - **Global Command Palette (`Ctrl+K` / `⌘K`)**: Instant fuzzy-search spotlight navigation with arrow key navigation across exercises, routines, food logs, and app controls.

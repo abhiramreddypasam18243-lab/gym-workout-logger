@@ -10,6 +10,7 @@ import {
   Activity,
 } from 'lucide-react'
 import { api } from '../api/client'
+import { label } from '../utils/exercises'
 import { useAuth } from '../context/AuthContext'
 import type { Exercise } from '../types'
 
@@ -34,12 +35,13 @@ export const StrengthAnalytics: React.FC = () => {
 
   // Load exercises list
   useEffect(() => {
-    api.getExercises()
-      .then((data) => {
+    // Open on the first exercise of the latest workout, so the chart starts with real data
+    Promise.all([api.getExercises(), api.getWorkouts(undefined, 1).catch(() => null)])
+      .then(([data, recent]) => {
         setExercises(data)
-        if (data.length > 0) {
-          setSelectedExerciseId(data[0].id)
-        }
+        const lastId = recent?.items?.[0]?.exercises?.[0]?.exercise_id
+        const pick = data.find((e) => e.id === lastId) ?? data[0]
+        if (pick) setSelectedExerciseId(pick.id)
       })
       .catch((err) => console.warn('Could not load exercises:', err))
   }, [])
@@ -222,7 +224,7 @@ export const StrengthAnalytics: React.FC = () => {
             >
               {exercises.map((ex) => (
                 <option key={ex.id} value={ex.id}>
-                  {ex.name} • {ex.primary_muscle.toUpperCase()}
+                  {ex.name} • {label(ex.primary_muscle)}
                 </option>
               ))}
             </select>
@@ -249,7 +251,7 @@ export const StrengthAnalytics: React.FC = () => {
           {selectedExercise && (
             <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', paddingBottom: '0.35rem' }}>
               <span className="badge badge-blue">
-                {selectedExercise.primary_muscle}
+                {label(selectedExercise.primary_muscle)}
               </span>
               <span className="badge" style={{ background: 'rgba(255,255,255,0.05)', color: 'var(--text-dim)', border: '1px solid var(--border-subtle)' }}>
                 {selectedExercise.equipment}

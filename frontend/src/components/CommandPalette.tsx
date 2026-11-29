@@ -385,7 +385,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
             alignItems: 'center',
             justifyContent: 'space-between',
             padding: '0.625rem 1.25rem',
-            background: 'rgba(0, 0, 0, 0.3)',
+            background: 'rgba(120, 40, 20, 0.14)',
             borderTop: '1px solid rgba(255, 255, 255, 0.05)',
             fontSize: '0.6875rem',
             color: 'var(--text-dim)',

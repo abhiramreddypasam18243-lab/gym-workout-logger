@@ -1,4 +1,4 @@
-export type ThemeId = 'blaze' | 'race-red' | 'volt' | 'ice'
+export type ThemeId = 'ink' | 'grape' | 'teal' | 'berry'
 
 export interface ThemeDefinition {
   id: ThemeId
@@ -9,10 +9,10 @@ export interface ThemeDefinition {
 }
 
 export const AVAILABLE_THEMES: ThemeDefinition[] = [
-  { id: 'blaze', name: 'Blaze', label: 'Blaze Orange', color: '#ff5a1f', gradient: '#ff5a1f' },
-  { id: 'race-red', name: 'Race Red', label: 'Race Red', color: '#e8112d', gradient: '#e8112d' },
-  { id: 'volt', name: 'Volt', label: 'Volt Green', color: '#c6f432', gradient: '#c6f432' },
-  { id: 'ice', name: 'Ice', label: 'Ice Blue', color: '#4cc3ff', gradient: '#4cc3ff' },
+  { id: 'ink', name: 'Ink', label: 'Sunset Ink', color: '#2A1410', gradient: '#2A1410' },
+  { id: 'grape', name: 'Grape', label: 'Grape', color: '#5B21B6', gradient: '#5B21B6' },
+  { id: 'teal', name: 'Teal', label: 'Deep Teal', color: '#0D5C63', gradient: '#0D5C63' },
+  { id: 'berry', name: 'Berry', label: 'Berry', color: '#9F1239', gradient: '#9F1239' },
 ]
 
 const STORAGE_KEY = 'titan_theme_id'
@@ -26,7 +26,7 @@ export function getStoredTheme(): ThemeId {
   } catch (e) {
     console.warn('Could not read theme from storage', e)
   }
-  return 'blaze'
+  return 'ink'
 }
 
 export function applyTheme(themeId: ThemeId): void {

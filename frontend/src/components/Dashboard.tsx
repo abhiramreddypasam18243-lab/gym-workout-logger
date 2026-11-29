@@ -231,7 +231,7 @@ export const Dashboard: React.FC<{
           padding: '1.75rem',
           background: 'var(--bg-surface)',
           border: '1px solid color-mix(in srgb, var(--accent-primary) 25%, transparent)',
-          boxShadow: 'inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 20px 48px -10px rgba(0, 0, 0, 0.7)',
+          boxShadow: 'inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 20px 48px -10px rgba(42, 20, 16, 0.32)',
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1.25rem' }}>
@@ -840,7 +840,7 @@ export const Dashboard: React.FC<{
           style={{
             position: 'fixed',
             inset: 0,
-            background: 'rgba(0, 0, 0, 0.75)',
+            background: 'rgba(42, 20, 16, 0.32)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',

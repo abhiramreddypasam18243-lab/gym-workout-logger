@@ -64,54 +64,40 @@ export const AuthModal: React.FC = () => {
 
   return (
     <div style={{ minHeight: '80vh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '1.5rem 1rem' }}>
-      <div className="card" style={{ width: '100%', maxWidth: '420px', padding: '2rem' }}>
+      <div className="card" style={{ width: '100%', maxWidth: '420px', padding: '2rem 1.75rem' }}>
         <div style={{ textAlign: 'center', marginBottom: '1.5rem' }}>
-          <div style={{ display: 'inline-flex', background: 'var(--accent-primary)', width: '48px', height: '48px', borderRadius: 'var(--radius-sm)', alignItems: 'center', justifyContent: 'center', color: 'var(--text-on-accent)', marginBottom: '0.75rem' }}>
+          <div style={{ display: 'inline-flex', background: 'var(--accent-primary)', width: '56px', height: '56px', borderRadius: '50%', alignItems: 'center', justifyContent: 'center', color: 'var(--text-on-accent)', marginBottom: '0.875rem', boxShadow: '0 10px 24px rgba(42, 20, 16, 0.25)' }}>
             <Dumbbell size={28} strokeWidth={2.5} />
           </div>
-          <h1 style={{ fontSize: '1.5rem' }}>Titan Strength</h1>
-          <p style={{ fontSize: '0.875rem', marginTop: '0.25rem' }}>
-            Workout Logger & Strength Diet Planner
+          <h1 style={{ fontSize: '2rem' }}>{mode === 'login' ? "Let's lift." : 'Join Titan'}</h1>
+          <p style={{ fontSize: '0.95rem', marginTop: '0.375rem' }}>
+            Log workouts, track strength and plan your meals.
           </p>
         </div>
 
-        {/* Tab switcher */}
-        <div style={{ display: 'flex', borderBottom: '1px solid var(--border-subtle)', marginBottom: '1.5rem' }}>
+        {/* Sign in / create account */}
+        <div className="segmented" role="group" aria-label="Account" style={{ marginBottom: '1.5rem' }}>
           <button
             type="button"
-            className="btn btn-ghost"
-            style={{
-              flex: 1,
-              borderRadius: 0,
-              borderBottom: mode === 'login' ? '2px solid var(--accent-primary)' : '2px solid transparent',
-              color: mode === 'login' ? 'var(--text-main)' : 'var(--text-dim)',
-              fontWeight: 700,
-            }}
+            aria-pressed={mode === 'login'}
             onClick={() => {
               setMode('login')
               setErrorMessage(null)
               setFieldErrors({})
             }}
           >
-            Sign In
+            Sign in
           </button>
           <button
             type="button"
-            className="btn btn-ghost"
-            style={{
-              flex: 1,
-              borderRadius: 0,
-              borderBottom: mode === 'register' ? '2px solid var(--accent-primary)' : '2px solid transparent',
-              color: mode === 'register' ? 'var(--text-main)' : 'var(--text-dim)',
-              fontWeight: 700,
-            }}
+            aria-pressed={mode === 'register'}
             onClick={() => {
               setMode('register')
               setErrorMessage(null)
               setFieldErrors({})
             }}
           >
-            Create Account
+            Create account
           </button>
         </div>
 
@@ -138,7 +124,7 @@ export const AuthModal: React.FC = () => {
           )}
 
           <div className="form-group">
-            <label className="form-label" htmlFor="auth-email">Email Address</label>
+            <label className="form-label" htmlFor="auth-email">Email address</label>
             <input
               id="auth-email"
               type="email"
@@ -188,7 +174,7 @@ export const AuthModal: React.FC = () => {
               <span className="spinner" style={{ width: '18px', height: '18px' }} />
             ) : (
               <>
-                <span>{mode === 'login' ? 'Sign In' : 'Create Account'}</span>
+                <span>{mode === 'login' ? 'Sign in' : 'Create account'}</span>
                 <ArrowRight size={16} />
               </>
             )}
