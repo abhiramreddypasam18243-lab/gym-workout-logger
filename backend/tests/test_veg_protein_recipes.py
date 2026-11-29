@@ -35,7 +35,8 @@ def _protein_per_serving(recipe: dict) -> Decimal:
 def test_veg_protein_recipes_are_vegetarian_and_high_protein():
     for name in VEG_PROTEIN:
         r = RECIPES[name]
-        assert {"vegetarian", "high_protein"} <= set(r["diet_tags"]), name
+        # 18 g or more per serving; the high_protein tag itself follows the EU rule (D-43)
+        assert "vegetarian" in r["diet_tags"], name
         for ing in r["ingredients"]:
             food = FOODS[ing["food_name"]]  # every ingredient is a catalogue food
             assert not set(food["allergens"]) & NOT_VEGETARIAN_ALLERGENS, (name, food["name"])

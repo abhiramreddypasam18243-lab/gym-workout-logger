@@ -433,6 +433,7 @@ Dates and clocks in tests are injected, so results are deterministic.
 - [ ] **AC-126** (S9, D-35, D-36) Recipes seeded into a database that already holds the foods link every named ingredient to its food (migration 007 repairs earlier rows); Rolled Oats carry `gluten` and a gluten allergy plan has no oat recipe; every seed recipe's diet tags agree with its ingredients; vegan, vegetarian and pescatarian users each get an `ok` plan of recipes meeting their diet; with Indian avoided no Indian meal is planned, and with every cuisine avoided the plan is still made with `cuisine_preference_unmet`; removal counts never exceed the recipe count; no recipe appears twice on one day; reloading a plan returns the same warnings and ingredient names (none shown as "Ingredient"); unknown or repeated meal slots return 422 and slots come back in day order; a manual edit or accepted substitution that breaks a diet tag or exclusion returns 422 `violates_hard_constraint` naming the rule; missing targets return 422 with code `targets_required`.
 - [ ] **AC-127** (D-39) Exercise muscle groups, equipment and movement patterns use one canonical list shared by the seed, the API and the screens; aliases such as "quadriceps" or "abs" are saved and filtered as "quads" and "core", unknown names return 422, and saved aliases are rewritten by migration 009; weekly set targets use the same names; every catalogue exercise is reachable through the API's pages and the screens load all of them; the catalogue covers all 11 muscle groups, including calves and forearms.
 - [ ] **AC-128** (D-40) The request bodies the screens send use only fields the API accepts (checked against the frontend's request types), so saving a workout and creating a routine from the app succeed; a routine or workout that names another user's custom exercise or routine, or an unknown exercise, returns 404; a workout in progress survives switching tabs and reloading the page (kept per user in the browser until saved or discarded), its clock starts with the first exercise, and starting a routine pre-creates each of its target sets.
+- [ ] **AC-129** (D-43) Every catalogue food sourced from USDA cites an FDC id in `source_reference` and stores that SR Legacy entry's energy, protein, carbohydrate, fat and fibre per 100 g (audited against the official export; migration 010 corrects databases seeded earlier); a recipe is tagged `high_protein` exactly when protein supplies at least 20% of its energy (EU Regulation 1924/2006) and `budget_friendly` exactly when it costs at most Rs 50 per serving; fish foods carry the `fish` allergen, tree nuts `tree_nuts`, sesame `sesame` and soy foods `soy`.
 
 ### Catalogue and nutrient maths
 - [ ] **AC-45** (FR-09) 150 g of a food with 20 g protein per 100 g gives exactly 30 g protein.
@@ -441,7 +442,7 @@ Dates and clocks in tests are injected, so results are deterministic.
 - [ ] **AC-48** (NFR) The database rejects a negative nutrient, a non-positive serving, and an invalid date range with its own `CHECK` constraints.
 - [ ] **AC-49** (DL1) Seed validation fails if any food lacks `data_source`, serving basis, state or `verified_at`; foods flagged `approximate` are labelled as such in API responses.
 - [ ] **AC-50** (DL1) For every seed food not flagged as an exception, `|kcal − (4 × protein + 4 × carbohydrate + 9 × fat)|` is at most the larger of 20 kcal and 15% of the food's kcal.
-- [ ] **AC-51** (FR-18) The seed command is idempotent (running it twice changes no counts) and loads 30 to 100 exercises (widened from 30 to 50 by D-39), 40 to 60 foods and 15 to 40 recipes covering at least 4 cuisines, each recipe with at least 2 ingredients, valid servings and non-negative times.
+- [ ] **AC-51** (FR-18) The seed command is idempotent (running it twice changes no counts) and loads 30 to 100 exercises (widened from 30 to 50 by D-39), 40 to 100 foods and 15 to 80 recipes (widened by D-43) covering at least 4 cuisines, each recipe with at least 2 ingredients, valid servings and non-negative times.
 - [ ] **AC-52** (S9) Every seed food has an allergen status; a recipe's allergens are the union of its ingredients' allergens; a recipe with a text-only ingredient reports its allergen data as incomplete.
 - [ ] **AC-53** (FR-06) Catalogue search filters by cuisine, diet tag and maximum time, with pagination.
 - [ ] **AC-54** (5.3) After a food's nutrient value is corrected in the catalogue, existing plan and log snapshots keep the old values, and new entries use the new ones.
@@ -538,7 +539,7 @@ Dates and clocks in tests are injected, so results are deterministic.
 | FR-05 Strength metrics | AC-39 to AC-44 |
 | FR-06 Nutrition profile | AC-53, AC-57 to AC-61 |
 | FR-07 Nutrition targets | AC-18 to AC-23 |
-| FR-08 Diet-plan generator | AC-56 to AC-72, AC-126 |
+| FR-08 Diet-plan generator | AC-56 to AC-72, AC-126, AC-129 |
 | FR-09 Nutrient calculation | AC-45 to AC-47 |
 | FR-10 Substitutions | AC-73 to AC-76 |
 | FR-11 Grocery list | AC-77 to AC-81 |

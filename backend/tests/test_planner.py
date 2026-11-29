@@ -14,6 +14,7 @@ from sqlalchemy.orm import selectinload
 
 from app.api.deps import get_db
 from app.domain.allergens import EU_ALLERGENS
+from app.domain.diet import expand_diet_tags
 from app.main import app
 from app.models.nutrition import (
     Food,
@@ -271,7 +272,8 @@ async def test_ac_59_diet_tags_and_excluded_ingredients(seeded_planner_client):
         rec_id = meal["recipe_id"]
         recipe = await get_recipe_with_relations(session, UUID(rec_id))
         # Check vegetarian
-        tags = {dt.diet_tag.lower() for dt in recipe.diet_tags}
+        # A vegan recipe is vegetarian too (D-35)
+        tags = expand_diet_tags({dt.diet_tag for dt in recipe.diet_tags})
         assert "vegetarian" in tags, f"Non-vegetarian recipe {recipe.name} found in plan!"
         # Check no tomato
         for ing in recipe.ingredients:

@@ -167,7 +167,7 @@ def test_ac_49_food_provenance_validation():
 @pytest.mark.asyncio
 async def test_ac_49_approximate_flag_labelled(seeded_client):
     client, _ = seeded_client
-    resp = await client.get("/api/foods")
+    resp = await client.get("/api/foods", params={"limit": 100})
     assert resp.status_code == 200
     foods = resp.json()
     approximate_foods = [f for f in foods if f.get("approximate") is True]
@@ -225,8 +225,8 @@ async def test_ac_51_seed_idempotency_and_counts(test_db: AsyncSession):
     # First seed run
     first_res = await run_seed(test_db)
     assert 30 <= first_res["exercises_inserted"] <= 100  # AC-51 range widened by D-39
-    assert 40 <= first_res["foods_inserted"] <= 60
-    assert 15 <= first_res["recipes_inserted"] <= 40  # AC-51 range widened by D-28
+    assert 40 <= first_res["foods_inserted"] <= 100  # AC-51 ranges widened by D-28 and D-43
+    assert 15 <= first_res["recipes_inserted"] <= 80
 
     # Count database rows
     ex_count_1 = (await test_db.execute(select(Exercise))).scalars().all()
