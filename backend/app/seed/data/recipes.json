@@ -3563,5 +3563,730 @@
         "edible_weight_g": 10.0
       }
     ]
+  },
+  {
+    "name": "Moong Dal Chilla with Paneer",
+    "cuisine_code": "indian",
+    "instructions": "Soak moong dal for 4 hours and grind into a batter with ginger and salt. Spread thin on a hot pan, cook both sides with a little ghee, and fill with paneer, onion and tomato.",
+    "prep_minutes": 15,
+    "cook_minutes": 15,
+    "servings": 2.0,
+    "cost_minor_per_serving": 4500,
+    "cost_currency": "INR",
+    "diet_tags": [
+      "vegetarian",
+      "gluten_free",
+      "high_protein",
+      "budget_friendly"
+    ],
+    "meal_types": [
+      "breakfast"
+    ],
+    "ingredients": [
+      {
+        "food_name": "Moong Dal (Mung Beans, Raw)",
+        "ingredient_name": "Soaked and ground moong dal",
+        "quantity": 120.0,
+        "unit": "g",
+        "edible_weight_g": 120.0
+      },
+      {
+        "food_name": "Paneer (Indian Cottage Cheese)",
+        "ingredient_name": "Grated paneer filling",
+        "quantity": 80.0,
+        "unit": "g",
+        "edible_weight_g": 80.0
+      },
+      {
+        "food_name": "Yellow Onion (Raw)",
+        "ingredient_name": "Chopped onion",
+        "quantity": 40.0,
+        "unit": "g",
+        "edible_weight_g": 40.0
+      },
+      {
+        "food_name": "Tomato (Raw)",
+        "ingredient_name": "Chopped tomato",
+        "quantity": 40.0,
+        "unit": "g",
+        "edible_weight_g": 40.0
+      },
+      {
+        "food_name": "Ghee (Clarified Butter)",
+        "ingredient_name": "Ghee for the pan",
+        "quantity": 8.0,
+        "unit": "g",
+        "edible_weight_g": 8.0
+      }
+    ]
+  },
+  {
+    "name": "Overnight Oats with Chia and Blueberries",
+    "cuisine_code": "american",
+    "instructions": "Stir oats, milk and chia together, refrigerate overnight, and top with blueberries and honey in the morning.",
+    "prep_minutes": 5,
+    "cook_minutes": 0,
+    "servings": 1.0,
+    "cost_minor_per_serving": 9000,
+    "cost_currency": "INR",
+    "diet_tags": [
+      "vegetarian"
+    ],
+    "meal_types": [
+      "breakfast"
+    ],
+    "ingredients": [
+      {
+        "food_name": "Rolled Oats",
+        "ingredient_name": "Oats",
+        "quantity": 50.0,
+        "unit": "g",
+        "edible_weight_g": 50.0
+      },
+      {
+        "food_name": "Skim Milk",
+        "ingredient_name": "Milk",
+        "quantity": 200.0,
+        "unit": "g",
+        "edible_weight_g": 200.0
+      },
+      {
+        "food_name": "Chia Seeds",
+        "ingredient_name": "Chia seeds",
+        "quantity": 10.0,
+        "unit": "g",
+        "edible_weight_g": 10.0
+      },
+      {
+        "food_name": "Blueberries (Raw)",
+        "ingredient_name": "Blueberries",
+        "quantity": 80.0,
+        "unit": "g",
+        "edible_weight_g": 80.0
+      },
+      {
+        "food_name": "Honey",
+        "ingredient_name": "Honey",
+        "quantity": 10.0,
+        "unit": "g",
+        "edible_weight_g": 10.0
+      }
+    ]
+  },
+  {
+    "name": "Spinach Mushroom Egg White Scramble",
+    "cuisine_code": "american",
+    "instructions": "Saute mushrooms and spinach in olive oil, pour in the egg whites and scramble until just set. Serve with toast.",
+    "prep_minutes": 5,
+    "cook_minutes": 8,
+    "servings": 1.0,
+    "cost_minor_per_serving": 8000,
+    "cost_currency": "INR",
+    "diet_tags": [
+      "dairy_free",
+      "high_protein"
+    ],
+    "meal_types": [
+      "breakfast"
+    ],
+    "ingredients": [
+      {
+        "food_name": "Egg White",
+        "ingredient_name": "Egg whites",
+        "quantity": 200.0,
+        "unit": "g",
+        "edible_weight_g": 200.0
+      },
+      {
+        "food_name": "Spinach (Raw)",
+        "ingredient_name": "Spinach",
+        "quantity": 50.0,
+        "unit": "g",
+        "edible_weight_g": 50.0
+      },
+      {
+        "food_name": "White Mushrooms (Raw)",
+        "ingredient_name": "Sliced mushrooms",
+        "quantity": 70.0,
+        "unit": "g",
+        "edible_weight_g": 70.0
+      },
+      {
+        "food_name": "Olive Oil (Extra Virgin)",
+        "ingredient_name": "Olive oil",
+        "quantity": 5.0,
+        "unit": "g",
+        "edible_weight_g": 5.0
+      },
+      {
+        "food_name": "Whole Wheat Bread",
+        "ingredient_name": "Toast",
+        "quantity": 32.0,
+        "unit": "g",
+        "edible_weight_g": 32.0
+      }
+    ]
+  },
+  {
+    "name": "Moong Sprout Salad",
+    "cuisine_code": "indian",
+    "instructions": "Toss the sprouts with the vegetables, lemon juice, chaat masala and salt.",
+    "prep_minutes": 10,
+    "cook_minutes": 0,
+    "servings": 1.0,
+    "cost_minor_per_serving": 2500,
+    "cost_currency": "INR",
+    "diet_tags": [
+      "vegan",
+      "gluten_free",
+      "dairy_free",
+      "high_protein",
+      "budget_friendly"
+    ],
+    "meal_types": [
+      "snack"
+    ],
+    "ingredients": [
+      {
+        "food_name": "Moong Sprouts (Raw)",
+        "ingredient_name": "Moong sprouts",
+        "quantity": 150.0,
+        "unit": "g",
+        "edible_weight_g": 150.0
+      },
+      {
+        "food_name": "Cucumber (With Peel, Raw)",
+        "ingredient_name": "Diced cucumber",
+        "quantity": 60.0,
+        "unit": "g",
+        "edible_weight_g": 60.0
+      },
+      {
+        "food_name": "Tomato (Raw)",
+        "ingredient_name": "Diced tomato",
+        "quantity": 50.0,
+        "unit": "g",
+        "edible_weight_g": 50.0
+      },
+      {
+        "food_name": "Yellow Onion (Raw)",
+        "ingredient_name": "Chopped onion",
+        "quantity": 20.0,
+        "unit": "g",
+        "edible_weight_g": 20.0
+      },
+      {
+        "food_name": "Lemon Juice (Raw)",
+        "ingredient_name": "Lemon juice",
+        "quantity": 10.0,
+        "unit": "g",
+        "edible_weight_g": 10.0
+      }
+    ]
+  },
+  {
+    "name": "Apple Peanut Butter Slices",
+    "cuisine_code": "american",
+    "instructions": "Core and slice the apple and serve with peanut butter for dipping.",
+    "prep_minutes": 5,
+    "cook_minutes": 0,
+    "servings": 1.0,
+    "cost_minor_per_serving": 4000,
+    "cost_currency": "INR",
+    "diet_tags": [
+      "vegan",
+      "gluten_free",
+      "dairy_free",
+      "budget_friendly"
+    ],
+    "meal_types": [
+      "snack"
+    ],
+    "ingredients": [
+      {
+        "food_name": "Apple (with skin, Raw)",
+        "ingredient_name": "Sliced apple",
+        "quantity": 180.0,
+        "unit": "g",
+        "edible_weight_g": 180.0
+      },
+      {
+        "food_name": "Peanut Butter (Smooth)",
+        "ingredient_name": "Peanut butter",
+        "quantity": 32.0,
+        "unit": "g",
+        "edible_weight_g": 32.0
+      }
+    ]
+  },
+  {
+    "name": "Shrimp Fried Rice",
+    "cuisine_code": "east_asian",
+    "instructions": "Scramble the eggs and set aside. Stir-fry shrimp with garlic until pink, add vegetables, then the cold rice, eggs and tamari over high heat.",
+    "prep_minutes": 15,
+    "cook_minutes": 15,
+    "servings": 2.0,
+    "cost_minor_per_serving": 17000,
+    "cost_currency": "INR",
+    "diet_tags": [
+      "pescatarian",
+      "dairy_free",
+      "high_protein"
+    ],
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
+    "ingredients": [
+      {
+        "food_name": "Shrimp (Raw)",
+        "ingredient_name": "Peeled shrimp",
+        "quantity": 250.0,
+        "unit": "g",
+        "edible_weight_g": 250.0
+      },
+      {
+        "food_name": "White Basmati Rice (Raw)",
+        "ingredient_name": "Rice (cooked a day ahead)",
+        "quantity": 150.0,
+        "unit": "g",
+        "edible_weight_g": 150.0
+      },
+      {
+        "food_name": "Green Peas (Raw)",
+        "ingredient_name": "Peas",
+        "quantity": 80.0,
+        "unit": "g",
+        "edible_weight_g": 80.0
+      },
+      {
+        "food_name": "Carrots (Raw)",
+        "ingredient_name": "Diced carrot",
+        "quantity": 60.0,
+        "unit": "g",
+        "edible_weight_g": 60.0
+      },
+      {
+        "food_name": "Whole Egg",
+        "ingredient_name": "Eggs",
+        "quantity": 100.0,
+        "unit": "g",
+        "edible_weight_g": 100.0
+      },
+      {
+        "food_name": "Soy Sauce (Tamari)",
+        "ingredient_name": "Tamari",
+        "quantity": 15.0,
+        "unit": "g",
+        "edible_weight_g": 15.0
+      },
+      {
+        "food_name": "Garlic (Raw)",
+        "ingredient_name": "Garlic",
+        "quantity": 6.0,
+        "unit": "g",
+        "edible_weight_g": 6.0
+      },
+      {
+        "food_name": "Olive Oil (Extra Virgin)",
+        "ingredient_name": "Oil",
+        "quantity": 10.0,
+        "unit": "g",
+        "edible_weight_g": 10.0
+      }
+    ]
+  },
+  {
+    "name": "Salmon Rice Bowl with Edamame",
+    "cuisine_code": "east_asian",
+    "instructions": "Cook the rice. Pan-sear or bake the salmon, then build bowls with rice, salmon, edamame and cucumber, drizzled with tamari and sesame.",
+    "prep_minutes": 15,
+    "cook_minutes": 25,
+    "servings": 2.0,
+    "cost_minor_per_serving": 26000,
+    "cost_currency": "INR",
+    "diet_tags": [
+      "pescatarian",
+      "dairy_free",
+      "high_protein"
+    ],
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
+    "ingredients": [
+      {
+        "food_name": "Atlantic Salmon (Raw)",
+        "ingredient_name": "Salmon fillet",
+        "quantity": 250.0,
+        "unit": "g",
+        "edible_weight_g": 250.0
+      },
+      {
+        "food_name": "Brown Rice (Raw)",
+        "ingredient_name": "Brown rice",
+        "quantity": 140.0,
+        "unit": "g",
+        "edible_weight_g": 140.0
+      },
+      {
+        "food_name": "Edamame (Frozen, Prepared)",
+        "ingredient_name": "Edamame",
+        "quantity": 120.0,
+        "unit": "g",
+        "edible_weight_g": 120.0
+      },
+      {
+        "food_name": "Cucumber (With Peel, Raw)",
+        "ingredient_name": "Sliced cucumber",
+        "quantity": 80.0,
+        "unit": "g",
+        "edible_weight_g": 80.0
+      },
+      {
+        "food_name": "Soy Sauce (Tamari)",
+        "ingredient_name": "Tamari",
+        "quantity": 15.0,
+        "unit": "g",
+        "edible_weight_g": 15.0
+      },
+      {
+        "food_name": "Sesame Seeds (Whole, Dried)",
+        "ingredient_name": "Sesame seeds",
+        "quantity": 6.0,
+        "unit": "g",
+        "edible_weight_g": 6.0
+      }
+    ]
+  },
+  {
+    "name": "Chicken Fajita Tacos",
+    "cuisine_code": "mexican",
+    "instructions": "Season the chicken with cumin, paprika and chilli, sear with peppers and onion, and serve in warm tortillas with yogurt.",
+    "prep_minutes": 15,
+    "cook_minutes": 15,
+    "servings": 2.0,
+    "cost_minor_per_serving": 15000,
+    "cost_currency": "INR",
+    "diet_tags": [
+      "gluten_free",
+      "high_protein"
+    ],
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
+    "ingredients": [
+      {
+        "food_name": "Chicken Breast (Raw)",
+        "ingredient_name": "Sliced chicken",
+        "quantity": 300.0,
+        "unit": "g",
+        "edible_weight_g": 300.0
+      },
+      {
+        "food_name": "Corn Tortilla",
+        "ingredient_name": "Corn tortillas",
+        "quantity": 120.0,
+        "unit": "g",
+        "edible_weight_g": 120.0
+      },
+      {
+        "food_name": "Bell Pepper (Red, Raw)",
+        "ingredient_name": "Sliced peppers",
+        "quantity": 150.0,
+        "unit": "g",
+        "edible_weight_g": 150.0
+      },
+      {
+        "food_name": "Yellow Onion (Raw)",
+        "ingredient_name": "Sliced onion",
+        "quantity": 100.0,
+        "unit": "g",
+        "edible_weight_g": 100.0
+      },
+      {
+        "food_name": "Olive Oil (Extra Virgin)",
+        "ingredient_name": "Oil",
+        "quantity": 10.0,
+        "unit": "g",
+        "edible_weight_g": 10.0
+      },
+      {
+        "food_name": "Greek Yogurt (Nonfat, Plain)",
+        "ingredient_name": "Yogurt topping",
+        "quantity": 80.0,
+        "unit": "g",
+        "edible_weight_g": 80.0
+      }
+    ]
+  },
+  {
+    "name": "Black Bean Corn Avocado Salad",
+    "cuisine_code": "mexican",
+    "instructions": "Combine beans, corn, tomato and onion, fold in avocado, and dress with lemon juice, salt and cumin.",
+    "prep_minutes": 15,
+    "cook_minutes": 0,
+    "servings": 2.0,
+    "cost_minor_per_serving": 9000,
+    "cost_currency": "INR",
+    "diet_tags": [
+      "vegan",
+      "gluten_free",
+      "dairy_free"
+    ],
+    "meal_types": [
+      "lunch"
+    ],
+    "ingredients": [
+      {
+        "food_name": "Black Beans (Boiled)",
+        "ingredient_name": "Black beans",
+        "quantity": 250.0,
+        "unit": "g",
+        "edible_weight_g": 250.0
+      },
+      {
+        "food_name": "Sweet Corn (Yellow, Raw)",
+        "ingredient_name": "Corn",
+        "quantity": 150.0,
+        "unit": "g",
+        "edible_weight_g": 150.0
+      },
+      {
+        "food_name": "Tomato (Raw)",
+        "ingredient_name": "Diced tomato",
+        "quantity": 120.0,
+        "unit": "g",
+        "edible_weight_g": 120.0
+      },
+      {
+        "food_name": "Yellow Onion (Raw)",
+        "ingredient_name": "Red or white onion",
+        "quantity": 40.0,
+        "unit": "g",
+        "edible_weight_g": 40.0
+      },
+      {
+        "food_name": "Avocado (Raw)",
+        "ingredient_name": "Diced avocado",
+        "quantity": 100.0,
+        "unit": "g",
+        "edible_weight_g": 100.0
+      },
+      {
+        "food_name": "Lemon Juice (Raw)",
+        "ingredient_name": "Lime or lemon juice",
+        "quantity": 20.0,
+        "unit": "g",
+        "edible_weight_g": 20.0
+      }
+    ]
+  },
+  {
+    "name": "Zucchini Mushroom Pasta with Ricotta",
+    "cuisine_code": "italian",
+    "instructions": "Boil the pasta. Saute zucchini and mushrooms with garlic in olive oil, toss with pasta, ricotta and a splash of pasta water, and finish with parmesan.",
+    "prep_minutes": 10,
+    "cook_minutes": 20,
+    "servings": 2.0,
+    "cost_minor_per_serving": 14000,
+    "cost_currency": "INR",
+    "diet_tags": [
+      "vegetarian"
+    ],
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
+    "ingredients": [
+      {
+        "food_name": "Whole Wheat Pasta",
+        "ingredient_name": "Whole wheat pasta",
+        "quantity": 160.0,
+        "unit": "g",
+        "edible_weight_g": 160.0
+      },
+      {
+        "food_name": "Zucchini (Raw)",
+        "ingredient_name": "Sliced zucchini",
+        "quantity": 200.0,
+        "unit": "g",
+        "edible_weight_g": 200.0
+      },
+      {
+        "food_name": "White Mushrooms (Raw)",
+        "ingredient_name": "Mushrooms",
+        "quantity": 150.0,
+        "unit": "g",
+        "edible_weight_g": 150.0
+      },
+      {
+        "food_name": "Ricotta Cheese (Part Skim)",
+        "ingredient_name": "Ricotta",
+        "quantity": 120.0,
+        "unit": "g",
+        "edible_weight_g": 120.0
+      },
+      {
+        "food_name": "Parmesan Cheese (Grated)",
+        "ingredient_name": "Parmesan",
+        "quantity": 15.0,
+        "unit": "g",
+        "edible_weight_g": 15.0
+      },
+      {
+        "food_name": "Olive Oil (Extra Virgin)",
+        "ingredient_name": "Olive oil",
+        "quantity": 10.0,
+        "unit": "g",
+        "edible_weight_g": 10.0
+      },
+      {
+        "food_name": "Garlic (Raw)",
+        "ingredient_name": "Garlic",
+        "quantity": 6.0,
+        "unit": "g",
+        "edible_weight_g": 6.0
+      }
+    ]
+  },
+  {
+    "name": "Bean and Vegetable Minestrone",
+    "cuisine_code": "italian",
+    "instructions": "Soften onion, garlic and carrot in olive oil, add tomato, zucchini, beans and water, simmer 15 minutes, then cook the pasta in the soup.",
+    "prep_minutes": 15,
+    "cook_minutes": 30,
+    "servings": 3.0,
+    "cost_minor_per_serving": 6000,
+    "cost_currency": "INR",
+    "diet_tags": [
+      "vegan",
+      "dairy_free"
+    ],
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
+    "ingredients": [
+      {
+        "food_name": "Rajma (Red Kidney Beans, Boiled)",
+        "ingredient_name": "Kidney beans",
+        "quantity": 250.0,
+        "unit": "g",
+        "edible_weight_g": 250.0
+      },
+      {
+        "food_name": "Tomato (Raw)",
+        "ingredient_name": "Chopped tomato",
+        "quantity": 250.0,
+        "unit": "g",
+        "edible_weight_g": 250.0
+      },
+      {
+        "food_name": "Carrots (Raw)",
+        "ingredient_name": "Diced carrot",
+        "quantity": 100.0,
+        "unit": "g",
+        "edible_weight_g": 100.0
+      },
+      {
+        "food_name": "Zucchini (Raw)",
+        "ingredient_name": "Diced zucchini",
+        "quantity": 150.0,
+        "unit": "g",
+        "edible_weight_g": 150.0
+      },
+      {
+        "food_name": "Yellow Onion (Raw)",
+        "ingredient_name": "Onion",
+        "quantity": 80.0,
+        "unit": "g",
+        "edible_weight_g": 80.0
+      },
+      {
+        "food_name": "Whole Wheat Pasta",
+        "ingredient_name": "Small pasta",
+        "quantity": 90.0,
+        "unit": "g",
+        "edible_weight_g": 90.0
+      },
+      {
+        "food_name": "Olive Oil (Extra Virgin)",
+        "ingredient_name": "Olive oil",
+        "quantity": 15.0,
+        "unit": "g",
+        "edible_weight_g": 15.0
+      },
+      {
+        "food_name": "Garlic (Raw)",
+        "ingredient_name": "Garlic",
+        "quantity": 6.0,
+        "unit": "g",
+        "edible_weight_g": 6.0
+      }
+    ]
+  },
+  {
+    "name": "Cabbage Peas Sabzi with Roti",
+    "cuisine_code": "indian",
+    "instructions": "Temper cumin in ghee, add onion, then cabbage, peas, turmeric and salt; cover and cook until tender. Serve with rotis and curd.",
+    "prep_minutes": 10,
+    "cook_minutes": 20,
+    "servings": 2.0,
+    "cost_minor_per_serving": 3500,
+    "cost_currency": "INR",
+    "diet_tags": [
+      "vegetarian",
+      "budget_friendly"
+    ],
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
+    "ingredients": [
+      {
+        "food_name": "Cabbage (Raw)",
+        "ingredient_name": "Shredded cabbage",
+        "quantity": 300.0,
+        "unit": "g",
+        "edible_weight_g": 300.0
+      },
+      {
+        "food_name": "Green Peas (Raw)",
+        "ingredient_name": "Peas",
+        "quantity": 100.0,
+        "unit": "g",
+        "edible_weight_g": 100.0
+      },
+      {
+        "food_name": "Yellow Onion (Raw)",
+        "ingredient_name": "Onion",
+        "quantity": 50.0,
+        "unit": "g",
+        "edible_weight_g": 50.0
+      },
+      {
+        "food_name": "Ghee (Clarified Butter)",
+        "ingredient_name": "Ghee",
+        "quantity": 10.0,
+        "unit": "g",
+        "edible_weight_g": 10.0
+      },
+      {
+        "food_name": "Whole Wheat Flour (Atta)",
+        "ingredient_name": "Atta for rotis",
+        "quantity": 120.0,
+        "unit": "g",
+        "edible_weight_g": 120.0
+      },
+      {
+        "food_name": "Curd (Plain Whole-Milk Yogurt)",
+        "ingredient_name": "Curd",
+        "quantity": 150.0,
+        "unit": "g",
+        "edible_weight_g": 150.0
+      }
+    ]
   }
 ]

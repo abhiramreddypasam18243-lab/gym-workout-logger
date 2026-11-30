@@ -1,6 +1,8 @@
 import React, { useState, useEffect, useCallback } from 'react'
 import { ClipboardList, Plus, Copy, Trash2, Play, AlertCircle } from 'lucide-react'
 import { api } from '../api/client'
+import { SearchPicker } from './SearchPicker'
+import { label } from '../utils/exercises'
 import type { Routine, Exercise } from '../types'
 
 interface RoutinesManagerProps {
@@ -373,27 +375,22 @@ export const RoutinesManager: React.FC<RoutinesManagerProps> = ({ onStartRoutine
                 )}
               </div>
 
-              {/* Add exercise dropdown / selector */}
+              {/* Add exercise: search by name, muscle or equipment */}
               <div className="form-group">
-                <label className="form-label">Add Exercise from Catalogue</label>
-                <select
-                  className="form-select"
-                  defaultValue=""
-                  onChange={(e) => {
-                    const ex = catalogue.find((item) => item.id === e.target.value)
-                    if (ex) {
-                      handleAddExerciseToNewRoutine(ex)
-                      e.target.value = ''
-                    }
+                <SearchPicker
+                  label="Add exercise"
+                  placeholder="Search, e.g. squat, chest dumbbell, calves"
+                  items={catalogue.map((ex) => ({
+                    id: ex.id,
+                    name: ex.name,
+                    detail: `${label(ex.primary_muscle)} · ${label(ex.equipment)}`,
+                    keywords: [ex.primary_muscle, ex.equipment, ex.movement_pattern],
+                  }))}
+                  onSelect={(item) => {
+                    const ex = catalogue.find((c) => c.id === item.id)
+                    if (ex) handleAddExerciseToNewRoutine(ex)
                   }}
-                >
-                  <option value="" disabled>Choose an exercise to add...</option>
-                  {catalogue.map((ex) => (
-                    <option key={ex.id} value={ex.id}>
-                      {ex.name} ({ex.primary_muscle})
-                    </option>
-                  ))}
-                </select>
+                />
               </div>
             </div>
 

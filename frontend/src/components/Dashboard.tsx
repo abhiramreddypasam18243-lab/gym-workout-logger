@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useId } from 'react'
+import React, { useState, useEffect, useId, useMemo } from 'react'
 import {
   Activity,
   Award,
@@ -21,6 +21,8 @@ import { useAuth } from '../context/AuthContext'
 import { kgToLb } from '../utils/units'
 import { MotivationalQuoteCard } from './MotivationalQuoteCard'
 import { WeeklyVolumeCard } from './WeeklyVolumeCard'
+import { SearchPicker, type PickerItem } from './SearchPicker'
+import { label } from '../utils/exercises'
 
 // A log item's snapshot is per serving for recipes and per 100 g for foods (as in the API)
 function logItemAmount(it: any, key: string): number {
@@ -49,6 +51,41 @@ export const Dashboard: React.FC<{
   const [showLogModal, setShowLogModal] = useState<boolean>(false)
   const [logType, setLogType] = useState<'food' | 'recipe'>('food')
   const [selectedItemId, setSelectedItemId] = useState<string>('')
+
+  // Search lists for the Log Meal dialog; recently logged items are offered first
+  const foodItems = useMemo<PickerItem[]>(
+    () =>
+      foodsList.map((f: any) => ({
+        id: f.id,
+        name: f.name,
+        detail: `${f.serving_description}${f.is_custom ? ' · your food' : ''} · ${label(f.food_category)}`,
+        keywords: [f.food_category, f.cuisine_code],
+      })),
+    [foodsList]
+  )
+  const recipeItems = useMemo<PickerItem[]>(
+    () =>
+      recipesList.map((r: any) => {
+        const kcal = r.per_serving_nutrients?.calories
+        const protein = r.per_serving_nutrients?.protein_g
+        const facts = kcal ? ` · ${Math.round(Number(kcal))} kcal, ${Math.round(Number(protein))} g protein per serving` : ''
+        return {
+          id: r.id,
+          name: r.name,
+          detail: `${label(r.cuisine_code)}${facts}`,
+          keywords: [r.cuisine_code, ...(r.meal_types ?? []), ...(r.diet_tags ?? [])],
+        }
+      }),
+    [recipesList]
+  )
+  const recentFoodIds = useMemo(
+    () => [...new Set(recentLogs.flatMap((l: any) => (l.items ?? []).map((it: any) => it.food_id).filter(Boolean)))].slice(0, 6) as string[],
+    [recentLogs]
+  )
+  const recentRecipeIds = useMemo(
+    () => [...new Set(recentLogs.flatMap((l: any) => (l.items ?? []).map((it: any) => it.recipe_id).filter(Boolean)))].slice(0, 6) as string[],
+    [recentLogs]
+  )
   const [mealType, setMealType] = useState<string>('lunch')
   const [quantity, setQuantity] = useState<string>('100')
   const [unit, setUnit] = useState<string>('g')
@@ -84,9 +121,6 @@ export const Dashboard: React.FC<{
       setFoodsList(foods)
       setRecipesList(recipes)
 
-      if (foods.length > 0) {
-        setSelectedItemId(foods[0].id)
-      }
     } catch (err: any) {
       setError(err?.message || 'Failed to load dashboard data.')
     } finally {
@@ -101,7 +135,7 @@ export const Dashboard: React.FC<{
   const handleCreateLog = async (e: React.FormEvent) => {
     e.preventDefault()
     if (!selectedItemId || !quantity || Number(quantity) <= 0) {
-      alert('Please select an item and enter a valid quantity.')
+      alert('Search for a food or recipe, pick it from the list, and enter a quantity above zero.')
       return
     }
 
@@ -886,7 +920,7 @@ export const Dashboard: React.FC<{
                     style={{ flex: 1 }}
                     onClick={() => {
                       setLogType('food')
-                      if (foodsList.length > 0) setSelectedItemId(foodsList[0].id)
+                      setSelectedItemId('')
                       setUnit('g')
                     }}
                   >
@@ -898,7 +932,7 @@ export const Dashboard: React.FC<{
                     style={{ flex: 1 }}
                     onClick={() => {
                       setLogType('recipe')
-                      if (recipesList.length > 0) setSelectedItemId(recipesList[0].id)
+                      setSelectedItemId('')
                       setUnit('serving')
                     }}
                   >
@@ -907,37 +941,17 @@ export const Dashboard: React.FC<{
                 </div>
               </div>
 
-              {/* Item Selector */}
-              <div>
-                <label
-                  htmlFor={`${formId}-item`}
-                  style={{ display: 'block', fontSize: '0.8125rem', fontWeight: 600, color: 'var(--text-muted)', marginBottom: '0.375rem' }}
-                >
-                  {logType === 'food' ? 'Select Food' : 'Select Recipe'}
-                </label>
-                <select
-                  id={`${formId}-item`}
-                  className="input"
-                  value={selectedItemId}
-                  onChange={(e) => setSelectedItemId(e.target.value)}
-                  style={{ width: '100%' }}
-                  required
-                >
-                  {logType === 'food' ? (
-                    foodsList.map((f: any) => (
-                      <option key={f.id} value={f.id}>
-                        {f.name}{f.is_custom ? ' (your food)' : ''} — {f.serving_description}
-                      </option>
-                    ))
-                  ) : (
-                    recipesList.map((r: any) => (
-                      <option key={r.id} value={r.id}>
-                        {r.name} ({Number(r.servings)} servings)
-                      </option>
-                    ))
-                  )}
-                </select>
-              </div>
+              {/* Item search */}
+              <SearchPicker
+                key={logType}
+                label={logType === 'food' ? 'Food' : 'Recipe'}
+                placeholder={logType === 'food' ? 'Search foods, e.g. paneer, oats, chicken' : 'Search recipes, e.g. dal, breakfast, high protein'}
+                items={logType === 'food' ? foodItems : recipeItems}
+                recentIds={logType === 'food' ? recentFoodIds : recentRecipeIds}
+                selectedId={selectedItemId}
+                keepSelection
+                onSelect={(item) => setSelectedItemId(item.id)}
+              />
 
               {/* Meal Type & Consumed At */}
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>

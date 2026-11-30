@@ -434,6 +434,7 @@ Dates and clocks in tests are injected, so results are deterministic.
 - [ ] **AC-127** (D-39) Exercise muscle groups, equipment and movement patterns use one canonical list shared by the seed, the API and the screens; aliases such as "quadriceps" or "abs" are saved and filtered as "quads" and "core", unknown names return 422, and saved aliases are rewritten by migration 009; weekly set targets use the same names; every catalogue exercise is reachable through the API's pages and the screens load all of them; the catalogue covers all 11 muscle groups, including calves and forearms.
 - [ ] **AC-128** (D-40) The request bodies the screens send use only fields the API accepts (checked against the frontend's request types), so saving a workout and creating a routine from the app succeed; a routine or workout that names another user's custom exercise or routine, or an unknown exercise, returns 404; a workout in progress survives switching tabs and reloading the page (kept per user in the browser until saved or discarded), its clock starts with the first exercise, and starting a routine pre-creates each of its target sets.
 - [ ] **AC-129** (D-43) Every catalogue food sourced from USDA cites an FDC id in `source_reference` and stores that SR Legacy entry's energy, protein, carbohydrate, fat and fibre per 100 g (audited against the official export; migration 010 corrects databases seeded earlier); a recipe is tagged `high_protein` exactly when protein supplies at least 20% of its energy (EU Regulation 1924/2006) and `budget_friendly` exactly when it costs at most Rs 50 per serving; fish foods carry the `fish` allergen, tree nuts `tree_nuts`, sesame `sesame` and soy foods `soy`.
+- [ ] **AC-130** (D-44) Wherever a user picks an item to log or plan (Log Meal food or recipe, routine builder, workout logger) and in the Catalogue's Exercises, Foods and Recipes views, a search box filters as they type: every word must appear in the item's name or its muscle, equipment, category, cuisine, meal type or diet tags, in any order and ignoring case; names starting with the query rank first; the pickers work from the keyboard (arrows, Enter, Escape), list recently logged foods and recipes first when empty, and load every item (no page cut-off).
 
 ### Catalogue and nutrient maths
 - [ ] **AC-45** (FR-09) 150 g of a food with 20 g protein per 100 g gives exactly 30 g protein.
@@ -533,7 +534,7 @@ Dates and clocks in tests are injected, so results are deterministic.
 | Blueprint | Covered by |
 | --- | --- |
 | FR-01 Accounts and profile | AC-01 to AC-09, AC-15 to AC-17 |
-| FR-02 Exercise catalogue | AC-29, AC-30, AC-127 |
+| FR-02 Exercise catalogue | AC-29, AC-30, AC-127, AC-130 |
 | FR-03 Workout logging | AC-31 to AC-34, AC-36 to AC-38, AC-128 |
 | FR-04 Routines | AC-35, AC-128 |
 | FR-05 Strength metrics | AC-39 to AC-44 |

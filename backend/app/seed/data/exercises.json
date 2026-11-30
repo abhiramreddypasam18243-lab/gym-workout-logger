@@ -614,5 +614,75 @@
     "equipment": "bodyweight",
     "movement_pattern": "isolation",
     "instructions": "Hang from a pull-up bar with a full grip and relaxed shoulders, hold for time without swinging."
+  },
+  {
+    "name": "Trap Bar Deadlift",
+    "primary_muscle": "glutes",
+    "equipment": "barbell",
+    "movement_pattern": "hinge",
+    "instructions": "Stand inside the hex bar, grip the handles, brace and drive through the floor to stand tall, then lower with a flat back."
+  },
+  {
+    "name": "Kettlebell Goblet Squat",
+    "primary_muscle": "quads",
+    "equipment": "kettlebell",
+    "movement_pattern": "squat",
+    "instructions": "Hold the kettlebell by the horns at the chest, squat between the knees with the chest up, and stand by pushing the floor away."
+  },
+  {
+    "name": "Kettlebell Turkish Get-Up",
+    "primary_muscle": "core",
+    "equipment": "kettlebell",
+    "movement_pattern": "core",
+    "instructions": "From lying with the bell pressed overhead, roll to the elbow, then the hand, bridge, sweep the leg through and stand, keeping the arm locked; reverse slowly."
+  },
+  {
+    "name": "Banded Glute Bridge",
+    "primary_muscle": "glutes",
+    "equipment": "band",
+    "movement_pattern": "hinge",
+    "instructions": "Band just above the knees, feet flat near the hips, push the knees out against the band and drive the hips up, squeezing at the top."
+  },
+  {
+    "name": "Seated Machine Row",
+    "primary_muscle": "back",
+    "equipment": "machine",
+    "movement_pattern": "horizontal_pull",
+    "instructions": "Chest against the pad, pull the handles to the lower ribs while squeezing the shoulder blades, and return under control."
+  },
+  {
+    "name": "Assisted Pull-Up (Machine)",
+    "primary_muscle": "back",
+    "equipment": "machine",
+    "movement_pattern": "vertical_pull",
+    "instructions": "Kneel on the pad, grip wide, pull until the chin passes the bar, and lower to straight arms; less assistance makes it harder."
+  },
+  {
+    "name": "Dumbbell Shrug",
+    "primary_muscle": "back",
+    "equipment": "dumbbell",
+    "movement_pattern": "isolation",
+    "instructions": "Hold dumbbells at the sides, lift the shoulders straight up toward the ears, pause, and lower without rolling."
+  },
+  {
+    "name": "Cable Woodchopper",
+    "primary_muscle": "core",
+    "equipment": "cable",
+    "movement_pattern": "core",
+    "instructions": "Stand side-on to a high pulley, pull the handle diagonally down across the body by rotating through the trunk, and return slowly."
+  },
+  {
+    "name": "Dumbbell Pullover",
+    "primary_muscle": "chest",
+    "equipment": "dumbbell",
+    "movement_pattern": "isolation",
+    "instructions": "Lie across a bench holding one dumbbell over the chest, lower it behind the head with slightly bent elbows, and pull it back over the chest."
+  },
+  {
+    "name": "Zottman Curl",
+    "primary_muscle": "forearms",
+    "equipment": "dumbbell",
+    "movement_pattern": "isolation",
+    "instructions": "Curl the dumbbells up with palms up, rotate to palms down at the top, and lower slowly with the overhand grip."
   }
 ]
