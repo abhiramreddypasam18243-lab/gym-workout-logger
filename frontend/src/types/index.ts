@@ -33,6 +33,7 @@ export interface Exercise {
   primary_muscle: string
   secondary_muscles: string[]
   equipment: string
+  movement_pattern?: string
   instructions: string | null
   is_custom: boolean
   owner_id?: string | null

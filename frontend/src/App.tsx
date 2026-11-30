@@ -8,7 +8,7 @@ import { WorkoutHistory } from './components/WorkoutHistory'
 import { StrengthAnalytics } from './components/StrengthAnalytics'
 import { NutritionPlanner } from './components/NutritionPlanner'
 import { MealPlanView } from './components/MealPlanView'
-import { ExercisesCatalogue } from './components/ExercisesCatalogue'
+import { CatalogueBrowser } from './components/CatalogueBrowser'
 import { ProfileSettings } from './components/ProfileSettings'
 import { AuthModal } from './components/AuthModal'
 import { RestTimerHud } from './components/RestTimerHud'
@@ -93,7 +93,7 @@ const AppContent: React.FC = () => {
         {activeTab === 'analytics' && <StrengthAnalytics />}
         {activeTab === 'nutrition' && <NutritionPlanner />}
         {activeTab === 'mealplan' && <MealPlanView />}
-        {activeTab === 'exercises' && <ExercisesCatalogue />}
+        {activeTab === 'exercises' && <CatalogueBrowser />}
         {activeTab === 'profile' && <ProfileSettings />}
       </main>
 

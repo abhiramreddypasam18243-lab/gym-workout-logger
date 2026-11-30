@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react'
 import { Plus, Trash2, Clock, Check, AlertCircle, Dumbbell, Copy, Timer } from 'lucide-react'
 import { api, ApiError } from '../api/client'
+import { searchItems } from '../utils/search'
+import { label } from '../utils/exercises'
 import { useAuth } from '../context/AuthContext'
 import { playSetCompleteSound, playMicroClick } from '../utils/audio'
 import { MotivationalQuoteCard } from './MotivationalQuoteCard'
@@ -346,8 +348,12 @@ export const WorkoutLogger: React.FC<WorkoutLoggerProps> = ({ prefilledRoutine, 
     }
   }
 
-  const filteredCatalogue = catalogue.filter((item) =>
-    item.name.toLowerCase().includes(exerciseSearchQuery.toLowerCase())
+  // Matches name, muscle or equipment in any order ("chest dumbbell"), best name matches first
+  const filteredCatalogue = searchItems(
+    catalogue,
+    exerciseSearchQuery,
+    (item) => item.name,
+    (item) => [item.primary_muscle, item.equipment, item.movement_pattern]
   )
 
   return (
@@ -776,7 +782,7 @@ export const WorkoutLogger: React.FC<WorkoutLoggerProps> = ({ prefilledRoutine, 
                     <div>
                       <div style={{ fontWeight: 600, color: 'var(--text-main)' }}>{ex.name}</div>
                       <div style={{ fontSize: '0.75rem', color: 'var(--text-dim)' }}>
-                        {ex.primary_muscle} • {ex.equipment}
+                        {label(ex.primary_muscle)} • {label(ex.equipment)}
                       </div>
                     </div>
                     <span className="badge badge-blue">Select</span>
